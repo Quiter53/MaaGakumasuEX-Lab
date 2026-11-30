@@ -9,7 +9,8 @@
         "card_reward": true,
         "reward_entry": true,
         "selection_result": true,
-        "selection_clicks": []
+        "selection_clicks": [],
+        "item_page": false
       },
       "selection": {
         "name": "ワクワクが止まらない",
@@ -26,7 +27,8 @@
       "sha256": "110c4d7728b5f24bb0d8e1cb75019dadb9c10ddb1077ef12e673958b520e7709",
       "expected": {
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       }
     },
     {
@@ -34,7 +36,8 @@
       "sha256": "ec7012a3a407c6438344646d065034b54c948677bc1d0a9cbc8a667ecdfa0e44",
       "expected": {
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       }
     },
     {
@@ -47,7 +50,8 @@
           "remaining": 5
         },
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       },
       "lengths": {
         "lessons": 3
@@ -61,7 +65,8 @@
           1
         ],
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       }
     },
     {
@@ -69,7 +74,8 @@
       "sha256": "075c53b6f94bd132c40817b6e00b2e2bc0f7af53faf276a053af9108ac978c88",
       "expected": {
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       },
       "lengths": {
         "outing": 3
@@ -80,7 +86,8 @@
       "sha256": "8daeaff66a1bb9efbd44fca29ef16e4ebc24f5e109d7945b00c542c709fe1625",
       "expected": {
         "card_reward": false,
-        "reward_entry": false
+        "reward_entry": false,
+        "item_page": false
       },
       "lengths": {
         "outing": 3
@@ -91,7 +98,71 @@
       "sha256": "49d6279ebc876ed20c79c99de0989bae96aacb99d9c70792dafe6fb27a47e486",
       "expected": {
         "reward_kind": "drink",
-        "drink_skip": false
+        "drink_skip": false,
+        "item_page": false
+      }
+    },
+    {
+      "image": "pouch-unselected.png",
+      "sha256": "3138c2500181044061120152c3e8701ced999aac7bb4b411954209d46185b2b0",
+      "expected": {
+        "item_page": true,
+        "selected_item": null
+      }
+    },
+    {
+      "image": "pouch-green.png",
+      "sha256": "ef870cf690ad3143e6625cf31343a5e10c69f248f0b2b3221d9f3ae5b7fa33e5",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ポーチ(緑)",
+          0
+        ]
+      }
+    },
+    {
+      "image": "pouch-yellow.png",
+      "sha256": "e2c7c6c04d6208ce533a884f2dccfcce65d5ea339d46130cde4ea56475c9d4fa",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ポーチ(黄)",
+          1
+        ]
+      }
+    },
+    {
+      "image": "pouch-red.png",
+      "sha256": "89e585040e07e99df6009e640051f7b30dd5093acc9a713b5bc3da1a16f2ff3d",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ポーチ(赤)",
+          2
+        ]
+      }
+    },
+    {
+      "image": "pouch-red-animation.png",
+      "sha256": "b976c82efefc0e38bfed7ee61541c0d6f16f9dd59e14a3234d3a3c3ff497d423",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ポーチ(赤)",
+          2
+        ]
+      }
+    },
+    {
+      "image": "pouch-green-animation.png",
+      "sha256": "dfe3e11bda29d8393f25252b9528dd7ffc807cb2b17e7eac949b71054bf39609",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ポーチ(緑)",
+          0
+        ]
       }
     }
   ]

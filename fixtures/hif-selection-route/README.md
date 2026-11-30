@@ -15,3 +15,13 @@ exam1-five-hand 与 five-hand-detail-0..4：五张遮挡手牌及各槽位选中
 实验源码提供 `run_auto_gakumas_detail_replay.py` 时，Lab `policy-frame` 自动运行这些真实图片、完整手牌、HUD 与模拟器状态回归。外部库和 Python 由 `--upstream`、`--python` 指定。
 
 reward-unknown 与 reward-unknown-detail-0..2：第 2 次选拔首日奖励，原小卡识别缺失，完整详情依次为ひなたぼっこ+、キラメキ、励まし。回放验证完整卡名与选中位置补全身份，以及错名、错位置拒绝。原始 720×1279 游戏截图，无裁切、昵称或桌面内容。
+
+generation-before/after 与 generation-detail-0..3：第二次选拔第一场考试，青汁已确认消耗后，手牌新增手書きのメッセージ+。回放完整开局、饮料回执、四张详情及实际牌组 16→17；小标题 OCR 将末尾 + 误读为ャ时，由位置绑定的完整详情与唯一牌族校验确认。原始 720×1279 游戏帧，无账号或桌面内容。
+
+support-preview-added-genki 与 support-preview-signature-ratio：支援追加元气 +1，以及心が跳ねるままに++ 的好印象转分倍率 320%→360%。回放保留原有满体力条件，只更新详情明确显示的效果。
+
+covered-generated-hand 与 covered-generated-detail-0..3：四张重叠手牌，手書きのメッセージ+ 的浊点被邻牌遮挡，小标题识别为手書きのメッセーシ。以选中详情确认卡名和强化，再核对唯一牌族的可见前缀。无裁切缩放、账号或桌面内容。
+
+final-turn-hand 与 final-turn-detail-0..4：五张重叠手牌，ゆめみごこち+ 的缩略名多识别一个浊点，选中详情名称正确。验证完整手牌及日文浊点交叉校验，无裁切缩放、账号或桌面内容。
+
+pouch-unselected / green / yellow / red：首次选拔考试后的三选一 P 道具，实际颜色顺序为绿、黄、红。名称只在选中详情显示；真实 OCR 与四角选择框确认位置后领取。原始 720×1279 PrintWindow，无账号及桌面内容。
