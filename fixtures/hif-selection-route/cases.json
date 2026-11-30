@@ -248,6 +248,47 @@
         "item_page": false,
         "change_boxes": null
       }
+    },
+    {
+      "image": "mascot-unselected.png",
+      "sha256": "a28a40d65382a1a1fd4ea5e08fa64b4116ecfc7180005a1453a266f1ec2fef52",
+      "expected": {
+        "item_page": true,
+        "selected_item": null
+      }
+    },
+    {
+      "image": "mascot-rabbit.png",
+      "sha256": "25ee37431b4c9d8b3ef87545aaa288475ce8c669a98aa92ea010635c6a9af156",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "うさぎ(黄)",
+          0
+        ]
+      }
+    },
+    {
+      "image": "mascot-robot.png",
+      "sha256": "d01eb38d9af25bbae2d9f2a94d79b31a4befbfbe403d3369c8748c2bd4b075f9",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "ロボ(黄)",
+          1
+        ]
+      }
+    },
+    {
+      "image": "mascot-parrot.png",
+      "sha256": "b9aa946706ae74c7d30f0842dcf4eb7bb1b76811e6ad2c5f876ffefd220e2e2f",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "インコ(黄)",
+          2
+        ]
+      }
     }
   ]
 }
