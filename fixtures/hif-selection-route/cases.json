@@ -10,7 +10,10 @@
         "reward_entry": true,
         "selection_result": true,
         "selection_clicks": [],
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       },
       "selection": {
         "name": "ワクワクが止まらない",
@@ -28,7 +31,10 @@
       "expected": {
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -37,7 +43,10 @@
       "expected": {
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -51,7 +60,10 @@
         },
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       },
       "lengths": {
         "lessons": 3
@@ -66,7 +78,10 @@
         ],
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -75,7 +90,10 @@
       "expected": {
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       },
       "lengths": {
         "outing": 3
@@ -87,7 +105,10 @@
       "expected": {
         "card_reward": false,
         "reward_entry": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       },
       "lengths": {
         "outing": 3
@@ -99,7 +120,10 @@
       "expected": {
         "reward_kind": "drink",
         "drink_skip": false,
-        "item_page": false
+        "item_page": false,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -107,7 +131,10 @@
       "sha256": "3138c2500181044061120152c3e8701ced999aac7bb4b411954209d46185b2b0",
       "expected": {
         "item_page": true,
-        "selected_item": null
+        "selected_item": null,
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -118,7 +145,10 @@
         "selected_item": [
           "ポーチ(緑)",
           0
-        ]
+        ],
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -129,7 +159,10 @@
         "selected_item": [
           "ポーチ(黄)",
           1
-        ]
+        ],
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -140,7 +173,10 @@
         "selected_item": [
           "ポーチ(赤)",
           2
-        ]
+        ],
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -151,7 +187,10 @@
         "selected_item": [
           "ポーチ(赤)",
           2
-        ]
+        ],
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
       }
     },
     {
@@ -162,7 +201,52 @@
         "selected_item": [
           "ポーチ(緑)",
           0
-        ]
+        ],
+        "change_boxes": null,
+        "owned_total": null,
+        "owned_rows": []
+      }
+    },
+    {
+      "image": "change-unselected.png",
+      "sha256": "b82e88792ab2996832a995acf5feab2b21f73e624272b2fe2160affffe4bc994",
+      "expected": {
+        "change_source": false,
+        "item_page": false,
+        "owned_total": null,
+        "owned_rows": []
+      },
+      "lengths": {
+        "change_boxes": 3
+      }
+    },
+    {
+      "image": "owned-final-upgrade-badge.png",
+      "sha256": "01dc7db948348ec59a01fb759d16e9c006eb32d5a6d0ce92faedc20898e8e782",
+      "expected": {
+        "owned_total": 17,
+        "owned_rows": [
+          4,
+          4,
+          1
+        ],
+        "item_page": false,
+        "change_boxes": null
+      }
+    },
+    {
+      "image": "owned-top-sixteen.png",
+      "sha256": "cf377f11dbb48eede059ed5e7ed2e921765fcd2af6800f70d8291163e0251810",
+      "expected": {
+        "owned_total": 17,
+        "owned_rows": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "item_page": false,
+        "change_boxes": null
       }
     }
   ]

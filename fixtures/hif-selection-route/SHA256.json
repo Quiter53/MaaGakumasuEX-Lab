@@ -51,5 +51,12 @@
   "pouch-yellow.png": "e2c7c6c04d6208ce533a884f2dccfcce65d5ea339d46130cde4ea56475c9d4fa",
   "pouch-red.png": "89e585040e07e99df6009e640051f7b30dd5093acc9a713b5bc3da1a16f2ff3d",
   "pouch-red-animation.png": "b976c82efefc0e38bfed7ee61541c0d6f16f9dd59e14a3234d3a3c3ff497d423",
-  "pouch-green-animation.png": "dfe3e11bda29d8393f25252b9528dd7ffc807cb2b17e7eac949b71054bf39609"
+  "pouch-green-animation.png": "dfe3e11bda29d8393f25252b9528dd7ffc807cb2b17e7eac949b71054bf39609",
+  "change-unselected.png": "b82e88792ab2996832a995acf5feab2b21f73e624272b2fe2160affffe4bc994",
+  "change-detail-0.png": "a2567062167e433f0b893dea05bf49cd0fbe4f3438f5904ea6c778c6fa45b0b6",
+  "change-detail-1.png": "1567116db8e43b564b6bd1fb4b3b8d30da6c99781a01524a15f1ecffe56a8958",
+  "change-detail-2.png": "1af86e37e097ef325749222dbef0ec2051dad7e57a2166bc2c7f5f9953b501d0",
+  "owned-final-upgrade-badge.png": "01dc7db948348ec59a01fb759d16e9c006eb32d5a6d0ce92faedc20898e8e782",
+  "owned-top-sixteen.png": "cf377f11dbb48eede059ed5e7ed2e921765fcd2af6800f70d8291163e0251810",
+  "exam2-initial-hand-detail.png": "212104ffc8054dc0c2d6d88b2791dee1cd78bb18a2ea9247b74921ecca15723e"
 }

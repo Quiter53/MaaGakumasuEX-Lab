@@ -25,3 +25,9 @@ covered-generated-hand 与 covered-generated-detail-0..3：四张重叠手牌，
 final-turn-hand 与 final-turn-detail-0..4：五张重叠手牌，ゆめみごこち+ 的缩略名多识别一个浊点，选中详情名称正确。验证完整手牌及日文浊点交叉校验，无裁切缩放、账号或桌面内容。
 
 pouch-unselected / green / yellow / red：首次选拔考试后的三选一 P 道具，实际颜色顺序为绿、黄、红。名称只在选中详情显示；真实 OCR 与四角选择框确认位置后领取。原始 720×1279 PrintWindow，无账号及桌面内容。
+
+change-unselected / detail-0..2：第 10 日授业的换卡目标页，ゆるふわおしゃべり、イメトレ、本番前夜。验证选拔换卡入口与库拿卡评分，不把该页当普通领取页。原始 720×1279 PrintWindow。
+
+owned-top-sixteen / owned-final-upgrade-badge：第 12 日 17 张持有卡，顶部 16 张和底部含最后一张强化 Tea 的画面。最后一张检测框因强化标记上移，需用前行已测边缘确定行位置，再验证四边，不能误取上一行边缘。原始 720×1279 PrintWindow，无裁切缩放。
+
+exam2-initial-hand-detail：第二场考试开局本番前夜++，验证库中的レッスン開始時与游戏中的試験・ステージ開始時等义，保留触发时机、次数和效果。原始 720×1279 PrintWindow。
