@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Historical four-slot reward compatibility regression",
+  "source": "User feedback screenshot preserved in the 2026-10-14 drink-root-cause investigation",
+  "pixelTransform": "Historical probe.py cropped original window screenshot at [2,45,722,1325] to 720x1280; this migration preserves incident.png bytes exactly without another transform",
+  "privacyReview": "Reviewed full game-only image: no player nickname, signature, account identifier or desktop",
+  "publicationAuthorization": "User authorization for future Lab updates and screenshot migration, recorded 2026-11-15.",
+  "cases": [
+    {
+      "path": "reward-four-slots-20261014.png",
+      "sourceFile": "drink-root-cause-20261014/incident.png",
+      "sha256": "592030903a5c447942754687b6178b0ac1deb5a047408e6e84e6dc2915880c61",
+      "bytes": 159681,
+      "size": [
+        720,
+        1280
+      ],
+      "expected": {
+        "page": "drink_reward",
+        "full": true,
+        "occupied": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unknownInventory": [],
+        "inventoryCount": 4,
+        "liveInputs": 0
+      }
+    }
+  ],
+  "coverageLimit": "This is a historical FOUR-slot reward page, not the current three-slot HIF reward page."
+}

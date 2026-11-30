@@ -330,6 +330,12 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, hif_drinks, "--top", fixtures / "overflow-top.png", "--bottom", fixtures / "overflow-bottom.png",
                  "--output", output / "hif-drink-capacity.json"], cwd=source, output=output)
+        drink_reward = source / "tools/replay_drink_reward.py"
+        if drink_reward.is_file():
+            fixtures = ROOT / "fixtures/hif-drink-reward"
+            verify_fixture_set(fixtures)
+            run([sys.executable, drink_reward, "--image", fixtures / "reward-four-slots-20261014.png",
+                 "--output", output / "hif-drink-reward.json"], cwd=source, output=output)
         extra = args.pytest_args
         if extra[:1] == ["--"]:
             extra = extra[1:]

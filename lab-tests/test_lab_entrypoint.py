@@ -68,6 +68,7 @@ class LabEntrypointChecks(unittest.TestCase):
         (self.source / "tools").mkdir()
         (self.source / "tests/run_hif_idol_selection_replay.py").write_text("", "utf-8")
         (self.source / "tools/replay_drink_overflow.py").write_text("", "utf-8")
+        (self.source / "tools/replay_drink_reward.py").write_text("", "utf-8")
         commands = []
         actual_run = lab.run
 
@@ -81,12 +82,14 @@ class LabEntrypointChecks(unittest.TestCase):
                 patch.object(lab, "verify_fixture_set") as verify, patch.object(lab, "run", side_effect=invoke), \
                 contextlib.redirect_stdout(io.StringIO()):
             lab.main()
-        self.assertEqual(2, verify.call_count)
+        self.assertEqual(3, verify.call_count)
         self.assertEqual(self.source / "tests/run_hif_idol_selection_replay.py", commands[0][0][1])
         self.assertIn(lab.ROOT / "fixtures/hif-idol-selection/hiro-michinaru.png", commands[0][0])
         self.assertEqual(self.source / "tools/replay_drink_overflow.py", commands[1][0][1])
         self.assertIn(lab.ROOT / "fixtures/hif-drink-capacity/overflow-bottom.png", commands[1][0])
-        self.assertEqual(["-m", "pytest"], commands[2][0][1:3])
+        self.assertEqual(self.source / "tools/replay_drink_reward.py", commands[2][0][1])
+        self.assertIn(lab.ROOT / "fixtures/hif-drink-reward/reward-four-slots-20261014.png", commands[2][0])
+        self.assertEqual(["-m", "pytest"], commands[3][0][1:3])
         self.assertTrue(all(options["cwd"] == self.source for _, options in commands))
         self.assertEqual("passed", self.result()["status"])
 
