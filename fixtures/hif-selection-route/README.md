@@ -31,3 +31,7 @@ change-unselected / detail-0..2：第 10 日授业的换卡目标页，ゆるふ
 owned-top-sixteen / owned-final-upgrade-badge：第 12 日 17 张持有卡，顶部 16 张和底部含最后一张强化 Tea 的画面。最后一张检测框因强化标记上移，需用前行已测边缘确定行位置，再验证四边，不能误取上一行边缘。原始 720×1279 PrintWindow，无裁切缩放。
 
 exam2-initial-hand-detail：第二场考试开局本番前夜++，验证库中的レッスン開始時与游戏中的試験・ステージ開始時等义，保留触发时机、次数和效果。原始 720×1279 PrintWindow。
+
+exam2-copies-hand / detail-0..4：第二场剩 11 回合，手中三张イメチェン+，永久牌库为两张普通、两张强化，其中额外强化来自支援。验证完整详情与副本数量绑定；临时效果不新增持有副本、不永久改写原牌。原始 720×1279 PrintWindow。
+
+exam2-extra-turn：第二场使用私がスター后，主圆盘 10、胶囊 +1，总剩余 11 回合。用于策略 HUD 与 EX 计数一致性回归。原始 720×1279 PrintWindow。
