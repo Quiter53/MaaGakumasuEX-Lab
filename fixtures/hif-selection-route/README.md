@@ -39,3 +39,5 @@ exam2-extra-turn：第二场使用私がスター后，主圆盘 10、胶囊 +1�
 exam2-wrapped-trigger：ワクワクが止まらない+ 的触发条件跨行，使用后面的「時、」不得被单字符图标过滤。原始 720×1279 PrintWindow。
 
 exam2-base-cost-with-discount：ファンサの基本+ 的详情基础费用为 2，减费后的卡面费用为 1；模型应只应用一次减费，不能把详情费用当实付费用反推。原始 720×1279 PrintWindow。
+
+exam2-five-digit-score：五位数分数遮挡头像下边框，用上边框与两侧定位：分数 15547、体力 40、元气 0、剩余 3+1。原始 720×1279 PrintWindow。
