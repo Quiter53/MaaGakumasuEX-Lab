@@ -89,6 +89,23 @@ def verify_fixture_set(folder):
             raise RuntimeError(f"Fixture checksum or path differs: {name}")
 
 
+def verify_policy_frame_report(path, case):
+    report = json.loads(path.read_text("utf-8"))
+    rows = report.get("records", [])
+    if report.get("inputs_sent") != 0 or len(rows) != 1:
+        raise ValueError("Expected one offline policy-frame result")
+    row, expected = rows[0], case["expected"]
+    if row.get("sha256") != case["sha256"] or row.get("hand_error") is not None:
+        raise ValueError("Policy-frame source differs or hand recognition is incomplete")
+    if [card["card_id"] for card in row["adapted_hand"]] != expected["card_ids"]:
+        raise ValueError("Policy-frame card identities differ")
+    for key in ("stamina", "genki", "score"):
+        if row["adapted_hud"].get(key) != expected[key]:
+            raise ValueError(f"Policy-frame {key} differs")
+    if row["upstream_observation"].get("turns_remaining") != expected["remaining"]:
+        raise ValueError("Policy-frame remaining turns differ")
+
+
 def prepare(source=SOURCE):
     manifest = json.loads((ROOT / "fixtures/manifest.json").read_text("utf-8"))
     # Validate the complete overlay before copying anything; never replace edits.
@@ -261,6 +278,10 @@ def main():
     battle_entry.add_argument("--output", type=Path, required=True)
     battle_entry.add_argument("--feedback", type=Path)
     battle_entry.add_argument("--crop", type=int, nargs=4)
+    policy_frame = sub.add_parser("policy-frame", help="Opt-in HIF policy recognition replay with its isolated external Python")
+    policy_frame.add_argument("--upstream", type=Path, required=True)
+    policy_frame.add_argument("--python", type=Path, required=True)
+    policy_frame.add_argument("--output", type=Path, required=True)
     calibrate = sub.add_parser("calibrate", help="Synthetic metric threshold fitting, not YOLO training")
     calibrate.add_argument("--per-mode", type=int, default=400)
     calibrate.add_argument("--output", type=Path, default=ROOT / "outputs/calibration")
@@ -363,6 +384,31 @@ def main():
                 parser.error("--feedback requires --crop with the observed game client rectangle")
             command.extend(["--feedback", args.feedback.resolve(), "--crop", *args.crop])
         run(command, cwd=source, output=output)
+    elif args.command == "policy-frame":
+        runner = source / "tests/run_auto_gakumas_frame_replay.py"
+        if not runner.is_file() or not args.python.is_file() or not (args.upstream / "source-provenance.json").is_file():
+            parser.error("policy-frame requires the experiment source, installed upstream and its isolated Python")
+        fixtures = ROOT / "fixtures/hif-policy-frame"
+        verify_fixture_set(fixtures)
+        cases = json.loads((fixtures / "cases.json").read_text("utf-8"))["cases"]
+        output = args.output.resolve()
+        provenance(output, source)
+        evidence = {"python": str(args.python.resolve()), "upstream": str(args.upstream.resolve()),
+                    "upstreamManifestSha256": digest(args.upstream / "source-provenance.json"),
+                    "packages": subprocess.check_output([str(args.python), "-m", "pip", "freeze"]).decode("utf-8").splitlines()}
+        (output / "policy-environment.json").write_text(json.dumps(evidence, indent=2), "utf-8")
+        for index, case in enumerate(cases):
+            report = output / f"frame-{index}.json"
+            run([args.python, runner, "--source", args.upstream.resolve(), "--image", fixtures / case["path"],
+                 "--plan", case["plan"], "--p-idol-id", case["p_idol_id"], "--output", report], cwd=source, output=output)
+            try:
+                verify_policy_frame_report(report, case)
+            except (ValueError, KeyError) as error:
+                result_path = output / "result.json"
+                result = json.loads(result_path.read_text("utf-8"))
+                result.update(status="failed", error=str(error))
+                result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), "utf-8")
+                raise
     elif args.command == "calibrate":
         output = args.output.resolve()
         provenance(output, source)

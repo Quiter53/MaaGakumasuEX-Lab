@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Opt-in external policy hand and HUD recognition regression",
+  "source": "User-authorized local HIF first battle capture before the first card action",
+  "sourceCommit": "0ac79ed6799f68aed21587eb4e900cab9a06587d",
+  "sourceWorkingTree": "experiment/auto-gakumas-hif, live corrections in progress",
+  "pixelTransform": "none; exact original PNG bytes preserved, 720x1279",
+  "privacyReview": "Reviewed game-only frame: no player nickname, signature, account identifier or desktop",
+  "cases": [
+    {
+      "path": "hiro125-first-turn.png",
+      "sourceFile": "before-first-card.png",
+      "sha256": "88514a592f3aba11a20337cc7e9220978b9f40f2d686be974a83551aa4d2e392",
+      "bytes": 1121925,
+      "size": [
+        720,
+        1279
+      ],
+      "plan": "logic",
+      "p_idol_id": 125,
+      "expected": {
+        "card_ids": [
+          158,
+          131,
+          305
+        ],
+        "stamina": 7,
+        "genki": 13,
+        "score": 0,
+        "remaining": 9
+      }
+    }
+  ]
+}

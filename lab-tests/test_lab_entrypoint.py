@@ -105,6 +105,24 @@ class LabEntrypointChecks(unittest.TestCase):
         self.assertIn("stdout ♪", (self.output / "run.log").read_text("utf-8"))
         self.assertIn("stderr 全力", (self.output / "run.log").read_text("utf-8"))
 
+    def test_policy_frame_requires_exact_cards_hud_and_input_identity(self):
+        case = {"sha256": "known-frame", "expected": {"card_ids": [158, 131, 305], "stamina": 7,
+                                                       "genki": 13, "score": 0, "remaining": 9}}
+        row = {"sha256": "known-frame", "hand_error": None, "adapted_hand": [{"card_id": i} for i in (158, 131, 305)],
+               "adapted_hud": {"stamina": 7, "genki": 13, "score": 0}, "upstream_observation": {"turns_remaining": 9}}
+        report = self.root / "frame.json"
+        report.write_text(json.dumps({"records": [row], "inputs_sent": 0}), "utf-8")
+        lab.verify_policy_frame_report(report, case)
+        for mutation in (lambda r: r["adapted_hud"].update(score=400915),
+                         lambda r: r["adapted_hand"][0].update(card_id=159),
+                         lambda r: r.update(sha256="wrong-frame"),
+                         lambda r: r.update(hand_error={"message": "unknown card"})):
+            changed = json.loads(json.dumps(row))
+            mutation(changed)
+            report.write_text(json.dumps({"records": [changed], "inputs_sent": 0}), "utf-8")
+            with self.assertRaises(ValueError):
+                lab.verify_policy_frame_report(report, case)
+
     def test_main_configures_utf8_even_when_terminal_defaults_to_ascii(self):
         stream = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
         argv = ["lab.py", "--source", str(self.root / "missing"), "prepare"]
