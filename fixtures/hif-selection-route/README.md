@@ -41,3 +41,5 @@ exam2-wrapped-trigger：ワクワクが止まらない+ 的触发条件跨行，
 exam2-base-cost-with-discount：ファンサの基本+ 的详情基础费用为 2，减费后的卡面费用为 1；模型应只应用一次减费，不能把详情费用当实付费用反推。原始 720×1279 PrintWindow。
 
 exam2-five-digit-score：五位数分数遮挡头像下边框，用上边框与两侧定位：分数 15547、体力 40、元气 0、剩余 3+1。原始 720×1279 PrintWindow。
+
+selection3-initial-deck：第三轮第一日、行动前的十张牌。selection3-day1-reward 及三张详情：やる気は満点、ふれあい+、止められない想い；剩余再抽选四次，原库完整奖励决策选择第一项。原始 720×1279 PrintWindow，无桌面内容。
