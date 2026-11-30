@@ -79,6 +79,16 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def verify_fixture_set(folder):
+    """Validate portable real-image sets that runners read directly from Lab."""
+    folder = folder.resolve()
+    manifest = json.loads((folder / "SHA256.json").read_text("utf-8"))
+    for name, expected in manifest.items():
+        path = (folder / name).resolve()
+        if not path.is_relative_to(folder) or digest(path) != expected:
+            raise RuntimeError(f"Fixture checksum or path differs: {name}")
+
+
 def prepare(source=SOURCE):
     manifest = json.loads((ROOT / "fixtures/manifest.json").read_text("utf-8"))
     # Validate the complete overlay before copying anything; never replace edits.
@@ -308,6 +318,18 @@ def main():
                 resolved = resolve_cases(cases, output / (cases.parent.name + "-cases.json"))
                 run([sys.executable, support_hud, "--cases", resolved,
                      "--output", output / cases.parent.name], cwd=source, output=output)
+        hif_idol = source / "tests/run_hif_idol_selection_replay.py"
+        if hif_idol.is_file():
+            fixtures = ROOT / "fixtures/hif-idol-selection"
+            verify_fixture_set(fixtures)
+            run([sys.executable, hif_idol, "--image", fixtures / "hiro-michinaru.png", "--fixtures", ROOT / "fixtures",
+                 "--output", output / "hif-idol-selection"], cwd=source, output=output)
+        hif_drinks = source / "tools/replay_drink_overflow.py"
+        if hif_drinks.is_file():
+            fixtures = ROOT / "fixtures/hif-drink-capacity"
+            verify_fixture_set(fixtures)
+            run([sys.executable, hif_drinks, "--top", fixtures / "overflow-top.png", "--bottom", fixtures / "overflow-bottom.png",
+                 "--output", output / "hif-drink-capacity.json"], cwd=source, output=output)
         extra = args.pytest_args
         if extra[:1] == ["--"]:
             extra = extra[1:]

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Offline real-image HIF regression; not a YOLO training set",
+  "source": "User-authorized local HIF cultivation session, DMM game-only frame",
+  "sourceCommit": "2980b447f693579a9586f636ba28f31b244f7b1c",
+  "sourceWorkingTree": "experiment/auto-gakumas-hif with uncommitted experiment and recognition changes",
+  "pixelTransform": "none; original PNG bytes preserved, no resize or crop",
+  "privacyReview": "Reviewed full frames: game characters and game UI only; no player nickname, signature, account identifier or desktop",
+  "publicationAuthorization": "User authorization for future Lab updates and screenshot migration, recorded 2026-11-15.",
+  "cases": [
+    {
+      "path": "hiro-michinaru.png",
+      "sourceFile": "selected-idol.png",
+      "sourceSha256": "94a760c4c79116c3e2701728208d257d9e319304527f54331d227adb1c0af9ca",
+      "sha256": "94a760c4c79116c3e2701728208d257d9e319304527f54331d227adb1c0af9ca",
+      "bytes": 1121646,
+      "size": [
+        720,
+        1279
+      ],
+      "fileTimestampUtc": "2026-11-30T17:24:13.538301+00:00",
+      "expected": {
+        "page": "hif_idol_selection",
+        "idol": "篠澤広",
+        "song": "みちなるひろがる",
+        "wrong_song": "ガラクタロード",
+        "legacy_page_template_hit": false
+      }
+    }
+  ]
+}

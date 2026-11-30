@@ -2,6 +2,7 @@
 import argparse
 import contextlib
 import io
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -46,6 +47,48 @@ class LabEntrypointChecks(unittest.TestCase):
         picture.unlink()
         with self.assertRaises(FileNotFoundError):
             lab.resolve_cases(cases, self.root / "missing.json")
+
+    def test_direct_fixture_set_rejects_changed_image_or_escaping_path(self):
+        folder = self.root / "direct-fixtures"
+        folder.mkdir()
+        image = folder / "image.png"
+        image.write_bytes(b"original image")
+        manifest = folder / "SHA256.json"
+        manifest.write_text(json.dumps({"image.png": hashlib.sha256(image.read_bytes()).hexdigest()}), "utf-8")
+        lab.verify_fixture_set(folder)
+        image.write_bytes(b"changed image")
+        with self.assertRaisesRegex(RuntimeError, "checksum"):
+            lab.verify_fixture_set(folder)
+        manifest.write_text(json.dumps({"../image.png": "0" * 64}), "utf-8")
+        with self.assertRaisesRegex(RuntimeError, "path"):
+            lab.verify_fixture_set(folder)
+
+    def test_hif_replays_use_selected_source_and_verified_lab_frames_before_pytest(self):
+        (self.source / "tests").mkdir()
+        (self.source / "tools").mkdir()
+        (self.source / "tests/run_hif_idol_selection_replay.py").write_text("", "utf-8")
+        (self.source / "tools/replay_drink_overflow.py").write_text("", "utf-8")
+        commands = []
+        actual_run = lab.run
+
+        def invoke(command, **kwargs):
+            commands.append((command, kwargs))
+            actual_run([sys.executable, "-c", "print('offline replay simulated')"], **kwargs)
+
+        argv = ["lab.py", "--source", str(self.source), "test", "--output", str(self.output)]
+        with patch.object(sys, "argv", argv), patch.object(lab, "prepare"), \
+                patch.object(lab, "provenance", side_effect=lambda output, source: output.mkdir()), \
+                patch.object(lab, "verify_fixture_set") as verify, patch.object(lab, "run", side_effect=invoke), \
+                contextlib.redirect_stdout(io.StringIO()):
+            lab.main()
+        self.assertEqual(2, verify.call_count)
+        self.assertEqual(self.source / "tests/run_hif_idol_selection_replay.py", commands[0][0][1])
+        self.assertIn(lab.ROOT / "fixtures/hif-idol-selection/hiro-michinaru.png", commands[0][0])
+        self.assertEqual(self.source / "tools/replay_drink_overflow.py", commands[1][0][1])
+        self.assertIn(lab.ROOT / "fixtures/hif-drink-capacity/overflow-bottom.png", commands[1][0])
+        self.assertEqual(["-m", "pytest"], commands[2][0][1:3])
+        self.assertTrue(all(options["cwd"] == self.source for _, options in commands))
+        self.assertEqual("passed", self.result()["status"])
 
     def test_subprocess_logs_stdout_stderr_and_exact_exit_code(self):
         self.output.mkdir()
