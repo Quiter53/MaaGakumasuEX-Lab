@@ -13,3 +13,5 @@ exam1-turn3、exam1-turn4-memory 与 support-preview-*：连续考试中的支�
 exam1-five-hand 与 five-hand-detail-0..4：五张遮挡手牌及各槽位选中详情，核对卡名、强化状态与执行候选交接。support-preview-summer 覆盖效果说明单字换行、考试「スコア」与课程「パラメータ」同义表达，以及临时费用 4→3；support-preview-icon-overlap 覆盖图标 OCR 框和正文重叠。exam1-turn6 为 16 体力、39 元气、1241 分、剩余 5 回合，分数字形遮住头像下边框。
 
 实验源码提供 `run_auto_gakumas_detail_replay.py` 时，Lab `policy-frame` 自动运行这些真实图片、完整手牌、HUD 与模拟器状态回归。外部库和 Python 由 `--upstream`、`--python` 指定。
+
+reward-unknown 与 reward-unknown-detail-0..2：第 2 次选拔首日奖励，原小卡识别缺失，完整详情依次为ひなたぼっこ+、キラメキ、励まし。回放验证完整卡名与选中位置补全身份，以及错名、错位置拒绝。原始 720×1279 游戏截图，无裁切、昵称或桌面内容。
