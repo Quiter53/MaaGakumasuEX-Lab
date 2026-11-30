@@ -35,3 +35,7 @@ exam2-initial-hand-detail：第二场考试开局本番前夜++，验证库中�
 exam2-copies-hand / detail-0..4：第二场剩 11 回合，手中三张イメチェン+，永久牌库为两张普通、两张强化，其中额外强化来自支援。验证完整详情与副本数量绑定；临时效果不新增持有副本、不永久改写原牌。原始 720×1279 PrintWindow。
 
 exam2-extra-turn：第二场使用私がスター后，主圆盘 10、胶囊 +1，总剩余 11 回合。用于策略 HUD 与 EX 计数一致性回归。原始 720×1279 PrintWindow。
+
+exam2-wrapped-trigger：ワクワクが止まらない+ 的触发条件跨行，使用后面的「時、」不得被单字符图标过滤。原始 720×1279 PrintWindow。
+
+exam2-base-cost-with-discount：ファンサの基本+ 的详情基础费用为 2，减费后的卡面费用为 1；模型应只应用一次减费，不能把详情费用当实付费用反推。原始 720×1279 PrintWindow。
