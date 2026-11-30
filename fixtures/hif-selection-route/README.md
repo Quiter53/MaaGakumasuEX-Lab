@@ -1,0 +1,15 @@
+# HIF 选拔路线回放
+
+2026-12-01 DMM PrintWindow 原图，720 × 1279，无裁切缩放。已检查没有昵称、账号或桌面内容。
+
+覆盖奖励选择、领取展示、星星奖励、公开课程、授业效果预览、外出未选择和已选择页面。`cases.json` 保存逐图断言，`SHA256.json` 用于迁移校验。未选中与已选中的外出页面均含遮挡按钮模板的「トラブル追加」标记。
+
+在产品实验分支运行 `tests/run_hif_selection_replay.py --fixtures <本目录> --output <新目录>`。使用真实 MaaFramework 5.13 识别和奖励选择调用链，输入仅记录到内存，不连接游戏。
+
+exam1-turn1/turn2：同一次选拔考试的第 1、2 回合，覆盖三张手牌、强化标记和描边数字。原始 PrintWindow 游戏帧，720×1279，无桌面及玩家昵称。
+
+exam1-turn3、exam1-turn4-memory 与 support-preview-*：连续考试中的支援临时强化、回忆再动与抽牌。数字标注：第3回合体力9、元气26、分数157；第4回合回忆触发后体力18、元气34、分数397。预览图中的 HUD 是待执行效果，不能当作当前状态。
+
+exam1-five-hand 与 five-hand-detail-0..4：五张遮挡手牌及各槽位选中详情，核对卡名、强化状态与执行候选交接。support-preview-summer 覆盖效果说明单字换行、考试「スコア」与课程「パラメータ」同义表达，以及临时费用 4→3；support-preview-icon-overlap 覆盖图标 OCR 框和正文重叠。exam1-turn6 为 16 体力、39 元气、1241 分、剩余 5 回合，分数字形遮住头像下边框。
+
+实验源码提供 `run_auto_gakumas_detail_replay.py` 时，Lab `policy-frame` 自动运行这些真实图片、完整手牌、HUD 与模拟器状态回归。外部库和 Python 由 `--upstream`、`--python` 指定。

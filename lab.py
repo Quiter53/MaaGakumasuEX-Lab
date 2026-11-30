@@ -357,6 +357,12 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, drink_reward, "--image", fixtures / "reward-four-slots-20261014.png",
                  "--output", output / "hif-drink-reward.json"], cwd=source, output=output)
+        selection_route = source / "tests/run_hif_selection_replay.py"
+        if selection_route.is_file():
+            fixtures = ROOT / "fixtures/hif-selection-route"
+            verify_fixture_set(fixtures)
+            run([sys.executable, selection_route, "--fixtures", fixtures,
+                 "--output", output / "hif-selection-route"], cwd=source, output=output)
         extra = args.pytest_args
         if extra[:1] == ["--"]:
             extra = extra[1:]
@@ -409,6 +415,19 @@ def main():
                 result.update(status="failed", error=str(error))
                 result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), "utf-8")
                 raise
+        detail_runner = source / "tests/run_auto_gakumas_detail_replay.py"
+        if detail_runner.is_file():
+            selection = ROOT / "fixtures/hif-selection-route"
+            verify_fixture_set(selection)
+            run([args.python, detail_runner, "--source", args.upstream.resolve(),
+                 "--fixtures", selection, "--output", output / "current-card-effects.json"],
+                cwd=source, output=output)
+            run([args.python, source / "tests/run_auto_gakumas_hand_replay.py", "--source", args.upstream.resolve(),
+                 "--fixtures", ROOT / "fixtures", "--output", output / "complete-hands.json"],
+                cwd=source, output=output)
+            run([args.python, "-m", "pytest", "tests/test_auto_gakumas_hud.py", "tests/test_auto_gakumas_state.py", "-q"],
+                env={"AUTOGAKUMAS_LAB": str(ROOT), "AUTOGAKUMAS_SOURCE": str(args.upstream.resolve())},
+                cwd=source, output=output)
     elif args.command == "calibrate":
         output = args.output.resolve()
         provenance(output, source)

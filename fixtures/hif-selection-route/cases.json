@@ -1,0 +1,98 @@
+{
+  "source": "DMM PrintWindow, 720x1279 native game frames, 2026-12-01",
+  "privacy": "Game-only frames reviewed: no player nickname, ID, signature or desktop. No crop, resize or redaction.",
+  "cases": [
+    {
+      "image": "reward-selected.png",
+      "sha256": "56f7b060ee89d520c0b86f9ca3242541a40f7a7eb551df8834832e1f6994ade5",
+      "expected": {
+        "card_reward": true,
+        "reward_entry": true,
+        "selection_result": true,
+        "selection_clicks": []
+      },
+      "selection": {
+        "name": "ワクワクが止まらない",
+        "box": [
+          436,
+          822,
+          123,
+          123
+        ]
+      }
+    },
+    {
+      "image": "reward-received.png",
+      "sha256": "110c4d7728b5f24bb0d8e1cb75019dadb9c10ddb1077ef12e673958b520e7709",
+      "expected": {
+        "card_reward": false,
+        "reward_entry": false
+      }
+    },
+    {
+      "image": "star-received.png",
+      "sha256": "ec7012a3a407c6438344646d065034b54c948677bc1d0a9cbc8a667ecdfa0e44",
+      "expected": {
+        "card_reward": false,
+        "reward_entry": false
+      }
+    },
+    {
+      "image": "day2-lessons.png",
+      "sha256": "0aadb04e38be3c9d4c171fc35e1e7ded4ffa1f79a81a958f89ac2d243ecdb4ca",
+      "expected": {
+        "progress": {
+          "day": 2,
+          "exam": 1,
+          "remaining": 5
+        },
+        "card_reward": false,
+        "reward_entry": false
+      },
+      "lengths": {
+        "lessons": 3
+      }
+    },
+    {
+      "image": "class-motivation-preview.png",
+      "sha256": "1e79e79d615d8977f4605669bfb1c3ff257f0ae83920136ee40d31fcf5060d31",
+      "expected": {
+        "selected_options": [
+          1
+        ],
+        "card_reward": false,
+        "reward_entry": false
+      }
+    },
+    {
+      "image": "day5-outing.png",
+      "sha256": "075c53b6f94bd132c40817b6e00b2e2bc0f7af53faf276a053af9108ac978c88",
+      "expected": {
+        "card_reward": false,
+        "reward_entry": false
+      },
+      "lengths": {
+        "outing": 3
+      }
+    },
+    {
+      "image": "day5-outing-selected.png",
+      "sha256": "8daeaff66a1bb9efbd44fca29ef16e4ebc24f5e109d7945b00c542c709fe1625",
+      "expected": {
+        "card_reward": false,
+        "reward_entry": false
+      },
+      "lengths": {
+        "outing": 3
+      }
+    },
+    {
+      "image": "day5-drink-unselected.png",
+      "sha256": "49d6279ebc876ed20c79c99de0989bae96aacb99d9c70792dafe6fb27a47e486",
+      "expected": {
+        "reward_kind": "drink",
+        "drink_skip": false
+      }
+    }
+  ]
+}
