@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "1b6259b3d7499d3969d44edbce463ed9f7d4f8a513c181512e68f7f6358ec3f4",
+  "provenance.json": "7378a5ec6cfc7e877e6908bc320eb55910ae0d4f25412924d0c4873a807633e0",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -136,5 +136,6 @@
   "score-glyph-false-border.png": "2ca805bf8b860c5ebd3010031ddc48341071996b1007e69dc3a5bf6085532a89",
   "preparation-day1-large-glyph.png": "a74d1d8e7309cd5b5f409c03304040e276e9cdc6c9313cd818850f9f4aefff38",
   "first-battle-menu-open.png": "ebc854df42843470667eba8f5e5e6111879303050b2b57a0b8787ec25f0afa8d",
-  "first-battle-menu-closed.png": "cf5fbf2f2440af34e3f1a1230bb091e44f1bcc338697ad07401ad19ca8023303"
+  "first-battle-menu-closed.png": "cf5fbf2f2440af34e3f1a1230bb091e44f1bcc338697ad07401ad19ca8023303",
+  "stardust-increase-variant.png": "e0e34f20d2df78fb190fa10ef7b2469ae15cef9517a954c780793f48ed3a4ce0"
 }
