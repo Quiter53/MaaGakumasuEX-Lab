@@ -13,7 +13,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       },
       "selection": {
         "name": "ワクワクが止まらない",
@@ -34,7 +36,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -46,7 +50,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -63,7 +69,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       },
       "lengths": {
         "lessons": 3
@@ -81,7 +89,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -93,7 +103,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       },
       "lengths": {
         "outing": 3
@@ -108,7 +120,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       },
       "lengths": {
         "outing": 3
@@ -123,7 +137,9 @@
         "item_page": false,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -134,7 +150,9 @@
         "selected_item": null,
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -148,7 +166,9 @@
         ],
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -162,7 +182,9 @@
         ],
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -176,7 +198,9 @@
         ],
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -190,7 +214,9 @@
         ],
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -204,7 +230,9 @@
         ],
         "change_boxes": null,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -214,7 +242,9 @@
         "change_source": false,
         "item_page": false,
         "owned_total": null,
-        "owned_rows": []
+        "owned_rows": [],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       },
       "lengths": {
         "change_boxes": 3
@@ -231,7 +261,9 @@
           1
         ],
         "item_page": false,
-        "change_boxes": null
+        "change_boxes": null,
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -246,7 +278,9 @@
           4
         ],
         "item_page": false,
-        "change_boxes": null
+        "change_boxes": null,
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -254,7 +288,9 @@
       "sha256": "a28a40d65382a1a1fd4ea5e08fa64b4116ecfc7180005a1453a266f1ec2fef52",
       "expected": {
         "item_page": true,
-        "selected_item": null
+        "selected_item": null,
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -265,7 +301,9 @@
         "selected_item": [
           "うさぎ(黄)",
           0
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -276,7 +314,9 @@
         "selected_item": [
           "ロボ(黄)",
           1
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -287,7 +327,9 @@
         "selected_item": [
           "インコ(黄)",
           2
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -298,7 +340,9 @@
         "selected_item": [
           "リボンロボ(黄)",
           0
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -309,7 +353,9 @@
         "selected_item": [
           "花ロボ(黄)",
           1
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
       }
     },
     {
@@ -320,7 +366,44 @@
         "selected_item": [
           "羽ロボ(黄)",
           2
-        ]
+        ],
+        "qualifier_result": null,
+        "qualifier_home_dialog": null
+      }
+    },
+    {
+      "image": "qualifier-saved-main-entry.png",
+      "sha256": "2c3a7ffbf84dea596bd616d5d6c4ef5a7ce08947298e7a2bd4ea5e3091099a07",
+      "expected": {
+        "qualifier_result": [
+          35,
+          1170,
+          100,
+          95
+        ],
+        "hif_start": [
+          281,
+          1062,
+          155,
+          29
+        ],
+        "item_page": false,
+        "qualifier_home_dialog": null
+      }
+    },
+    {
+      "image": "qualifier-home-confirm.png",
+      "sha256": "2888f111ccbd7c6dbc766fc9c29c5c188370769be20d4a3e37b8ddf9b7db5661",
+      "expected": {
+        "qualifier_home_dialog": [
+          496,
+          1142,
+          52,
+          35
+        ],
+        "qualifier_result": null,
+        "hif_start": null,
+        "item_page": false
       }
     }
   ]

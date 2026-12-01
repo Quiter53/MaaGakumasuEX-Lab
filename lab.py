@@ -369,6 +369,12 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, followup, "--fixtures", fixtures,
                  "--output", output / "battle-followup.json"], cwd=source, output=output)
+        qualifier_end = source / "tests/run_hif_qualifier_end_replay.py"
+        if qualifier_end.is_file():
+            fixtures = ROOT / "fixtures/hif-selection-route"
+            verify_fixture_set(fixtures)
+            run([sys.executable, qualifier_end, "--fixtures", fixtures,
+                 "--output", output / "hif-qualifier-end.json"], cwd=source, output=output)
         extra = args.pytest_args
         if extra[:1] == ["--"]:
             extra = extra[1:]

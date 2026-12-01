@@ -67,3 +67,7 @@ selection3-exam3-clipped-title/detail：五张重叠手牌的邻卡边界切断�
 selection3-exam3-followup-animation/after-followup：心が跳ねるままに触发后续强化，动画卡落在手牌区但 SKIP 尚未出现；结束后恢复五张手牌。用于验证每次决策前的可操作状态检查。720×1279 原图。
 
 decoration-ribbon/flower/wing：第三场后饰品定制的三个预览；花ロボ 的 ロ 被 OCR 读为同形的 口，标题归一后按花、羽优先顺序选择。720×1279 原图，完整选择及确认调用链回放。
+
+qualifier-saved-main-entry：选拔结算后的已保存回忆及 H.I.F本戦へ 页面。选拔任务从此返回主页计数；本战任务按本战开始页处理。无玩家昵称，720×1279 原图。其余路线页面均为此判断的反例。
+
+qualifier-home-confirm：已保存选拔回忆后返回主页的确认弹窗，正文说明可从本战入口继续；只确认 OK，不改变下次显示选项。720×1279 原图。
