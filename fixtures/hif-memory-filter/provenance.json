@@ -1,0 +1,28 @@
+{
+  "images": [
+    {
+      "path": "selection.png",
+      "sha256": "3bbd8bc56d8898e9e22c340cc8bca5aeebb8ad214d668ed5659896cb01bdb78d",
+      "source": "user DMM window screenshot, 2026-12-01",
+      "processing": "client crop (1,46,721,1326); no resize"
+    },
+    {
+      "path": "filter.png",
+      "sha256": "c141c0a7ff324e7bbe7c17e908d3196392c19509a5288d5a63b294e000d71798",
+      "source": "user DMM window screenshot, 2026-12-01",
+      "processing": "client crop (1,46,721,1326); no resize"
+    },
+    {
+      "path": "filtered.png",
+      "sha256": "8db903594ac858c1ac0a703a8a2bec92a199595c4207fafda1e1f6cfe48ac768",
+      "source": "user DMM window screenshot, 2026-12-01",
+      "processing": "client crop (1,46,721,1326); no resize"
+    },
+    {
+      "path": "confirmation.png",
+      "sha256": "248e0a48cb684a98da353aa833eefc6ff465110372a2669762bae36f03627ba0",
+      "source": "user DMM window screenshot, 2026-12-01",
+      "processing": "client crop (1,46,721,1326); no resize"
+    }
+  ]
+}

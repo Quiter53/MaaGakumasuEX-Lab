@@ -152,3 +152,5 @@ HIF 选拔实验新增[日程与连续出牌原图](fixtures/hif-selection-route
 Python 回归同时检查延迟强化动画：使用原始游戏帧和 MaaFramework 运行战斗循环，确认动画期间不选牌，手牌恢复后才进入决策。
 
 选拔结算回归覆盖保存胚子、返回主页确认和单次培育计数；原始截图随 Lab 保存，自动重放实际流水线。
+
+HIF 本战新增[自动资料采集样本](fixtures/hif-main-inventory/README.md)。`policy-frame` 重跑持有卡、专精、回忆、P 道具、回合表和状态读取，并覆盖结算接续和动画遮挡。头像筛选样本位于 `fixtures/hif-memory-filter`，由 Python 回归入口自动执行。

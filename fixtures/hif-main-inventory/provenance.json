@@ -1,0 +1,33 @@
+{
+  "source": "User-authorized local HIF honsen experiment, Hiro michinaru",
+  "capture": "MaaFramework 5.13 PrintWindow, 720x1279 native game frames, no resizing",
+  "privacy": "Game-only panels; no account configuration, player nicknames or signatures",
+  "expected": {
+    "cards": 19,
+    "p_idol_id": 125,
+    "stats": {
+      "vocal": 3200,
+      "dance": 1138,
+      "visual": 1340
+    },
+    "turns": 9,
+    "card_uses": 2,
+    "drinks": [
+      14,
+      12,
+      12,
+      14
+    ]
+  },
+  "additional_regressions": {
+    "turn8-rim-pointer.png": "Native 720x1279 PrintWindow; white rim pointer must not prefix turn count",
+    "portrait-stage-light.png": "Native 720x1279 PrintWindow; white stage light joins player portrait border",
+    "custom106-current-effect.png": "Native 720x1279 PrintWindow; card 778 option 106 already included in visible 130% effect",
+    "effect-toast-occlusion.png": "Native 720x1279 PrintWindow; animated buff label overlaps numeric HUD",
+    "round1-result.png": "Native 720x1279 PrintWindow; round 1 final 414495 points, resume through existing result-next node",
+    "notebook-closing.png": "Native 720x1279 PrintWindow; turn label visible before notebook closing animation restores inventory button",
+    "round2-first-turn.png": "Native 720x1279 PrintWindow; stable round 2 initial screen with inventory button",
+    "round2.json": "49 native 720x1279 PrintWindow frames; 22 owned cards; three-page 12-turn schedule; customization icon overlaps the condition OCR box",
+    "owned-custom106-icon-zero.png": "Native 720x1279; effect icon recognized as 0 beside condition"
+  }
+}

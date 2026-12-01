@@ -345,6 +345,12 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, hif_idol, "--image", fixtures / "hiro-michinaru.png", "--fixtures", ROOT / "fixtures",
                  "--output", output / "hif-idol-selection"], cwd=source, output=output)
+        memory_filter = source / "tests/run_hif_memory_filter_replay.py"
+        if memory_filter.is_file():
+            fixtures = ROOT / "fixtures/hif-memory-filter"
+            verify_fixture_set(fixtures)
+            run([sys.executable, memory_filter, "--fixtures", fixtures,
+                 "--output", output / "hif-memory-filter.json"], cwd=source, output=output)
         hif_drinks = source / "tools/replay_drink_overflow.py"
         if hif_drinks.is_file():
             fixtures = ROOT / "fixtures/hif-drink-capacity"
@@ -428,6 +434,13 @@ def main():
                 result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), "utf-8")
                 raise
         detail_runner = source / "tests/run_auto_gakumas_detail_replay.py"
+        inventory_runner = source / "tests/run_policy_inventory_replay.py"
+        if inventory_runner.is_file():
+            inventory = ROOT / "fixtures/hif-main-inventory"
+            verify_fixture_set(inventory)
+            run([args.python, inventory_runner, "--source", args.upstream.resolve(),
+                 "--fixtures", inventory, "--output", output / "main-inventory.json"],
+                cwd=source, output=output)
         if detail_runner.is_file():
             selection = ROOT / "fixtures/hif-selection-route"
             verify_fixture_set(selection)
