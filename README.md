@@ -148,3 +148,5 @@ git push
 代码许可证沿用 [AGPL-3.0](LICENSE)。游戏素材权利归原权利人，不随代码许可证转授素材权利。
 
 HIF 选拔实验新增[日程与连续出牌原图](fixtures/hif-selection-route/README.md)。`policy-frame` 在实验源码提供相应入口时追加完整手牌、临时强化详情、HUD 和真实模拟器回归；使用同一条命令即可在迁移后重跑。
+
+Python 回归同时检查延迟强化动画：使用原始游戏帧和 MaaFramework 运行战斗循环，确认动画期间不选牌，手牌恢复后才进入决策。

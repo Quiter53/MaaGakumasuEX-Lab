@@ -363,6 +363,12 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, selection_route, "--fixtures", fixtures,
                  "--output", output / "hif-selection-route"], cwd=source, output=output)
+        followup = source / "tests/run_battle_followup_replay.py"
+        if followup.is_file():
+            fixtures = ROOT / "fixtures/hif-selection-route"
+            verify_fixture_set(fixtures)
+            run([sys.executable, followup, "--fixtures", fixtures,
+                 "--output", output / "battle-followup.json"], cwd=source, output=output)
         extra = args.pytest_args
         if extra[:1] == ["--"]:
             extra = extra[1:]
