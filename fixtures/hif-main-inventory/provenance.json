@@ -45,6 +45,7 @@
     "round1-result-710702.png": "Native 720x1279 PrintWindow; Hiro みちなるひろがる HIF round 1 actual 710702 points, first place; automatic round reset and interval shop followed.",
     "last-turn-score-419277.png": "Native 720x1279 PrintWindow; actual ready hand score 419277, stamina 42, genki 66, remaining 1. No crop or resize.",
     "last-turn-preview-450266.png": "Native 720x1279 PrintWindow; selected card tooltip projects 450266 = 419277 + 30989; preview must not replace the pre-selection observed score.",
-    "heart-cost-spelling.png": "Native 720x1279 PrintWindow; 心が跳ねるままに+ tooltip cost OCR is やる気消费2; normalize spelling only, preserve cost and HP conditions."
+    "heart-cost-spelling.png": "Native 720x1279 PrintWindow; 心が跳ねるままに+ tooltip cost OCR is やる気消费2; normalize spelling only, preserve cost and HP conditions.",
+    "round2-end-animation-491353.png": "Native 720x1279 PrintWindow; round 2 end animation, score 491353, rank 2, CONNECTING; following result evaluation was 126554 (evaluation is not battle score)."
   }
 }
