@@ -24,5 +24,6 @@
       "source": "user DMM window screenshot, 2026-12-01",
       "processing": "client crop (1,46,721,1326); no resize"
     }
-  ]
+  ],
+  "selected_filter": "filter-selected.png: native DMM PrintWindow 720x1279, existing Hiro filter retained by game, orange selection ring; no crop or resize"
 }
