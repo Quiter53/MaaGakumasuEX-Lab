@@ -39,6 +39,7 @@
     "round1-result-155420.png": "Native 720x1279 PrintWindow; second live run round 1 standings, verified round boundary without an intervening card reward",
     "turn-nine-ocr-comma.png": "Native 720x1279 PrintWindow; remaining 9 recognized as 9,; stamina 23, genki 72, score 21950. No crop or resize.",
     "score-glyph-false-border.png": "Native 720x1279 PrintWindow; score glyph resembles lower portrait corner, old crop truncates 44983 as 14983; top-right border preserves full score.",
-    "preparation-day1-large-glyph.png": "Native 720x1279 PrintWindow; remaining-day OCR 1日 box starts above numeric field but center belongs to it; preparation week 6, stats 3200/1229/1303."
+    "preparation-day1-large-glyph.png": "Native 720x1279 PrintWindow; remaining-day OCR 1日 box starts above numeric field but center belongs to it; preparation week 6, stats 3200/1229/1303.",
+    "first-battle-menu-*.png": "Native 720x1279 PrintWindow; confirmed closed battle controls and open blurred menu with P手帳; used to replay ignored first click, successful retry, already-open and non-target sequences."
   }
 }
