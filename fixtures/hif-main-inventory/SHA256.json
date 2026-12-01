@@ -1,5 +1,15 @@
 {
   "auto-inventory-7-customization-000.png": "342ba3627283419d9b9a9c3912fec5b70f3ef0a558a7a3116576919c0b2f9a3f",
+  "battle-heading-miss-00.png": "1b56b6311643fa25467952396f597ddf23ca4ea4adf49349775cbc108e7640ad",
+  "battle-heading-miss-02.png": "005839cec23e68b1ee120d777a6277c0aeffe1b5d268b452c27a7a58c3d13fbd",
+  "battle-heading-miss-03.png": "d057ef0aab03b60073709734bc25b1b94d1cd1727996c54984a6ec324fd4b853",
+  "battle-heading-miss-04.png": "8dc3825d388cd7b944bc3dd5b3a113ce2fd7882a86498e584a6e013133701696",
+  "battle-heading-miss-05.png": "72c4b7fa8b2fb4a4b86b772501c1de8cb674b1027b3bf2001f44f05457f5f9ab",
+  "battle-heading-miss-06.png": "8c3553ad839956525602badae41baf46d572cbabd08397dfd4bcbfff32919387",
+  "battle-heading-miss-07.png": "f3585691ddb1107bb2c531d86b947bd817e6ba1f72074f4c46d288b2626ee021",
+  "battle-heading-miss-08.png": "f468e9ad2cda9b76ff1a2fd22076163ea05d8fc57190a6ef8a8dd0ea0daf8835",
+  "battle-heading-miss-09.png": "3298b33003442ac7750ac9d0dbec9e3b35b525a8ee195db166fa7a5ce0f7e29b",
+  "battle-heading-miss-21.png": "ca0a32f27a026daf1ff00c9b7c9b66a931855c178022408e12c7edaf8b9b0f10",
   "battle-inventory-4-items-00.png": "af533fba91753f62619062072f481660265da75d47e716f7ca6810f2aecb174a",
   "battle-inventory-4-items-01.png": "3a269bcbfb142fffeb4c7cf695dee6a3c57e12273f675b0e4ce64decf00b8b18",
   "battle-inventory-4-items-02.png": "5ea6e8de89340a007f73fa6d50add376ad6acdacd0b294a6734f7e90f678fa1a",
@@ -55,8 +65,9 @@
   "portrait-stage-light.png": "73af39cf2412a4d4a45cd87baf7db5ae58421a669c05342685f6cc0f174ddd08",
   "preparation-day6-action.png": "133dde07bd6a6871b245b47d028c45e6db61bbcbda99158290b8048764409dbe",
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
+  "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "09e7986f16f288e4c892ce95ffd35d6a304523f7d8f5e64647fb20b1eaf68d55",
+  "provenance.json": "810a3461ecc27f63dec5acd54a97aed6e551cac6ab0cb556da65996050442969",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result.png": "01f16f5a1cbdeb140ee8114e32d7e6bf9a964db0f1a359faf1249fc10eed9c6d",
   "round2-0-owned-000.png": "41cf682621616d847d3e99dbbfe0bda5631fe956f000f445a535b6ab71295e93",
@@ -110,5 +121,6 @@
   "round2-9-owned-008.png": "cc8af61ba3ab7fc6b1afa85f7d6bd113b74b3ddb8adfa635520878c20dc7ff2d",
   "round2-first-turn.png": "f774fb8e3db6ffff2449916454519b4b18390712a59c0e72603cab886e91691c",
   "round2.json": "4e56e77528446b026d7cf6baaf64f0ac0a1135157c58ea3400e56bd9430de0d9",
+  "stamina-stage-glyph.png": "d60705f1191e3ba2700ccf5798733b2de1d584bd3aa6cef77d40fc3e56532f4f",
   "turn8-rim-pointer.png": "3d125adfb95ffcae8f6739b9a75f477719fcf6ed68d456362f7cbd949bbb6cad"
 }

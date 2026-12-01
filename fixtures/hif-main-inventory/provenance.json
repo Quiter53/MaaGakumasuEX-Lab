@@ -30,6 +30,9 @@
     "round2.json": "49 native 720x1279 PrintWindow frames; 22 owned cards; three-page 12-turn schedule; customization icon overlaps the condition OCR box",
     "owned-custom106-icon-zero.png": "Native 720x1279; effect icon recognized as 0 beside condition",
     "preparation-day6-separator.png": "Native 720x1279 PrintWindow; blue separator is OCR X, day field is 6日, week 1; current stats 2502/1085/1228",
-    "preparation-day6-action.png": "Native 720x1279 PrintWindow; action-page preparation trigger, day field 6日"
+    "preparation-day6-action.png": "Native 720x1279 PrintWindow; action-page preparation trigger, day field 6日",
+    "battle-heading-miss-*.png": "10 native 720x1279 frames sampled without input; stage background corrupts turn-label OCR while original health and SKIP landmarks remain visible",
+    "profile-rank-number-joined.png": "Native 720x1279 PrintWindow; OCR combines A+ and 1228 in one box; read numeric field by its center and trailing digits",
+    "stamina-stage-glyph.png": "Native 720x1279 PrintWindow; original wide stamina crop reads 9人 from stage text; numeric field reads stamina 9, genki 13, score 0, remaining 9"
   }
 }
