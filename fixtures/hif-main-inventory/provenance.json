@@ -28,6 +28,8 @@
     "notebook-closing.png": "Native 720x1279 PrintWindow; turn label visible before notebook closing animation restores inventory button",
     "round2-first-turn.png": "Native 720x1279 PrintWindow; stable round 2 initial screen with inventory button",
     "round2.json": "49 native 720x1279 PrintWindow frames; 22 owned cards; three-page 12-turn schedule; customization icon overlaps the condition OCR box",
-    "owned-custom106-icon-zero.png": "Native 720x1279; effect icon recognized as 0 beside condition"
+    "owned-custom106-icon-zero.png": "Native 720x1279; effect icon recognized as 0 beside condition",
+    "preparation-day6-separator.png": "Native 720x1279 PrintWindow; blue separator is OCR X, day field is 6日, week 1; current stats 2502/1085/1228",
+    "preparation-day6-action.png": "Native 720x1279 PrintWindow; action-page preparation trigger, day field 6日"
   }
 }
