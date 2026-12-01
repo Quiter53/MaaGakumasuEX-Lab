@@ -33,6 +33,7 @@
     "preparation-day6-action.png": "Native 720x1279 PrintWindow; action-page preparation trigger, day field 6日",
     "battle-heading-miss-*.png": "10 native 720x1279 frames sampled without input; stage background corrupts turn-label OCR while original health and SKIP landmarks remain visible",
     "profile-rank-number-joined.png": "Native 720x1279 PrintWindow; OCR combines A+ and 1228 in one box; read numeric field by its center and trailing digits",
-    "stamina-stage-glyph.png": "Native 720x1279 PrintWindow; original wide stamina crop reads 9人 from stage text; numeric field reads stamina 9, genki 13, score 0, remaining 9"
+    "stamina-stage-glyph.png": "Native 720x1279 PrintWindow; original wide stamina crop reads 9人 from stage text; numeric field reads stamina 9, genki 13, score 0, remaining 9",
+    "rank-three-score-overlap.png": "Native 720x1279 PrintWindow; 3rd rank label covers left top edge and 13527 score covers bottom edge; right upper portrait corner remains visible"
   }
 }
