@@ -65,3 +65,5 @@ selection3-exam3-select-tail：止められない想い选中后，SELECT 后方
 selection3-exam3-clipped-title/detail：五张重叠手牌的邻卡边界切断「オトメゴコロ」末尾可见字，OCR 将 コ 读为 ニ。完整详情与 SELECT 定位仍正确。保留完整手牌和五个对应详情，720×1279 原图。
 
 selection3-exam3-followup-animation/after-followup：心が跳ねるままに触发后续强化，动画卡落在手牌区但 SKIP 尚未出现；结束后恢复五张手牌。用于验证每次决策前的可操作状态检查。720×1279 原图。
+
+decoration-ribbon/flower/wing：第三场后饰品定制的三个预览；花ロボ 的 ロ 被 OCR 读为同形的 口，标题归一后按花、羽优先顺序选择。720×1279 原图，完整选择及确认调用链回放。

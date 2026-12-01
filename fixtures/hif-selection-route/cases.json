@@ -289,6 +289,39 @@
           2
         ]
       }
+    },
+    {
+      "image": "decoration-ribbon.png",
+      "sha256": "ca55d3a0487f52f9697ba1d3b8248c71cbbff893d7bdcd802d5a534b91b5c7b4",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "リボンロボ(黄)",
+          0
+        ]
+      }
+    },
+    {
+      "image": "decoration-flower.png",
+      "sha256": "e3299e870562534342bd0e2dfc420486ecb01df29141587298bb434be4ad12c2",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "花ロボ(黄)",
+          1
+        ]
+      }
+    },
+    {
+      "image": "decoration-wing.png",
+      "sha256": "7c05b23f679491c0ec6531a86972da02ae1209c50893e9e02b152008c2276782",
+      "expected": {
+        "item_page": true,
+        "selected_item": [
+          "羽ロボ(黄)",
+          2
+        ]
+      }
     }
   ]
 }
