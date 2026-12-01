@@ -35,6 +35,7 @@
     "profile-rank-number-joined.png": "Native 720x1279 PrintWindow; OCR combines A+ and 1228 in one box; read numeric field by its center and trailing digits",
     "stamina-stage-glyph.png": "Native 720x1279 PrintWindow; original wide stamina crop reads 9人 from stage text; numeric field reads stamina 9, genki 13, score 0, remaining 9",
     "rank-three-score-overlap.png": "Native 720x1279 PrintWindow; 3rd rank label covers left top edge and 13527 score covers bottom edge; right upper portrait corner remains visible",
-    "overlap-glyph-*.png": "Six native 720x1279 PrintWindow frames; NN neighbor edge offset clips ゆめみごこち+ as ゆめみごれ; five SELECT-verified full effect tooltips and owned card IDs"
+    "overlap-glyph-*.png": "Six native 720x1279 PrintWindow frames; NN neighbor edge offset clips ゆめみごこち+ as ゆめみごれ; five SELECT-verified full effect tooltips and owned card IDs",
+    "round1-result-155420.png": "Native 720x1279 PrintWindow; second live run round 1 standings, verified round boundary without an intervening card reward"
   }
 }
