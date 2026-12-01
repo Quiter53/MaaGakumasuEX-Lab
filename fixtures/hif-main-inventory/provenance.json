@@ -37,6 +37,7 @@
     "rank-three-score-overlap.png": "Native 720x1279 PrintWindow; 3rd rank label covers left top edge and 13527 score covers bottom edge; right upper portrait corner remains visible",
     "overlap-glyph-*.png": "Six native 720x1279 PrintWindow frames; NN neighbor edge offset clips ゆめみごこち+ as ゆめみごれ; five SELECT-verified full effect tooltips and owned card IDs",
     "round1-result-155420.png": "Native 720x1279 PrintWindow; second live run round 1 standings, verified round boundary without an intervening card reward",
-    "turn-nine-ocr-comma.png": "Native 720x1279 PrintWindow; remaining 9 recognized as 9,; stamina 23, genki 72, score 21950. No crop or resize."
+    "turn-nine-ocr-comma.png": "Native 720x1279 PrintWindow; remaining 9 recognized as 9,; stamina 23, genki 72, score 21950. No crop or resize.",
+    "score-glyph-false-border.png": "Native 720x1279 PrintWindow; score glyph resembles lower portrait corner, old crop truncates 44983 as 14983; top-right border preserves full score."
   }
 }

@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "13467b4da8ca96043fad61b3ac1e6f6a881f5749d6e5a05f12898ec468d65273",
+  "provenance.json": "166c1f703af0f7f8fc3fa904b89e98c2266cd09c06556b55319a197c9818309e",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -132,5 +132,6 @@
   "round2.json": "4e56e77528446b026d7cf6baaf64f0ac0a1135157c58ea3400e56bd9430de0d9",
   "stamina-stage-glyph.png": "d60705f1191e3ba2700ccf5798733b2de1d584bd3aa6cef77d40fc3e56532f4f",
   "turn8-rim-pointer.png": "3d125adfb95ffcae8f6739b9a75f477719fcf6ed68d456362f7cbd949bbb6cad",
-  "turn-nine-ocr-comma.png": "3fe3016e80da21d746ed7c261e66311c8676f6cc1e5358947d1a5cea6041a1fc"
+  "turn-nine-ocr-comma.png": "3fe3016e80da21d746ed7c261e66311c8676f6cc1e5358947d1a5cea6041a1fc",
+  "score-glyph-false-border.png": "2ca805bf8b860c5ebd3010031ddc48341071996b1007e69dc3a5bf6085532a89"
 }
