@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "fb5dfb31fe119a131a6c815a6eaeae509004f79bee21a893bd69e295e28bbc2e",
+  "provenance.json": "d1c19c93e4b69c42c66cc957df5cb4d3a8f5040e05fc5588868997bd5e01afac",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -142,5 +142,7 @@
   "last-turn-preview-450266.png": "7e6ce5ea6fbaad0684fd0f9ed2fb15c6d2dce779b81c9823872b969a72dc11e7",
   "last-turn-score-419277.png": "177e19a080152ffc8de890e42f66019adfd68d9c26ca328cbf0da6a22075658a",
   "heart-cost-spelling.png": "570ee603500c68b753cc3d09bebb131c955e93e7538512a991741801d04a61c2",
-  "round2-end-animation-491353.png": "2a59ecf85f85bb8c97f4e02d8afaa178c635b4f5a0324e7e215f9271a62d3f73"
+  "round2-end-animation-491353.png": "2a59ecf85f85bb8c97f4e02d8afaa178c635b4f5a0324e7e215f9271a62d3f73",
+  "inventory-toggle-occluded-row.png": "7da28d7729517ebdee657439091b9cdf13b303540c80b11caa6a491cc770cd43",
+  "custom106-turn-word.png": "c985359bffc9e9e00989bb56cadda75cf0c9e81ce2263ac5fd9a8e03fbd4dba1"
 }

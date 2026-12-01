@@ -46,6 +46,8 @@
     "last-turn-score-419277.png": "Native 720x1279 PrintWindow; actual ready hand score 419277, stamina 42, genki 66, remaining 1. No crop or resize.",
     "last-turn-preview-450266.png": "Native 720x1279 PrintWindow; selected card tooltip projects 450266 = 419277 + 30989; preview must not replace the pre-selection observed score.",
     "heart-cost-spelling.png": "Native 720x1279 PrintWindow; 心が跳ねるままに+ tooltip cost OCR is やる気消费2; normalize spelling only, preserve cost and HP conditions.",
-    "round2-end-animation-491353.png": "Native 720x1279 PrintWindow; round 2 end animation, score 491353, rank 2, CONNECTING; following result evaluation was 126554 (evaluation is not battle score)."
+    "round2-end-animation-491353.png": "Native 720x1279 PrintWindow; round 2 end animation, score 491353, rank 2, CONNECTING; following result evaluation was 126554 (evaluation is not battle score).",
+    "inventory-toggle-occluded-row.png": "Native 720x1279 PrintWindow; 19-card battle inventory. Lower-right layout button occludes fourth card edge; observed rows 3/4/3, lower partial row must be revisited while keeping the preceding full row.",
+    "custom106-turn-word.png": "Native 720x1279 PrintWindow; びしっとキメ顔+ option 106 effect; OCR 4夕ーン must retain duration 4 and map the katakana turn word. Icon O is separate from condition."
   }
 }
