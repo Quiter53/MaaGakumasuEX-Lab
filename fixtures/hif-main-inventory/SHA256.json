@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "b94d74bf134f9f10609eb3f9d2b8fba8327526c035755d9ea7998c2c60d1ed27",
+  "provenance.json": "8b7e54dafbb8e0469fd1db264bdda583d04901f08f94c6f61676c66a297cab2a",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -174,5 +174,11 @@
   "mixed-upgrade-detail-2.png": "3eaec13b8292d757d3d8271bf183f8f6d16ca5dfa74d482afa23942f868b9897",
   "selected-cost-square-glyph.png": "25b716d6d644f077488684e4480e851fc5f007028c570d114115ddf86fbf128a",
   "owned-custom106-cost-no-minus.png": "cbe0490ff4f6c4a7259a17362b15639ac3e83fd30397297aa086dcc72dc23d14",
-  "selected-expense-no-minus.png": "e00a67bf4278b98a16ebf2f2b9eddb529e4dc67a7b8a44a9635951b7d2e22a85"
+  "selected-expense-no-minus.png": "e00a67bf4278b98a16ebf2f2b9eddb529e4dc67a7b8a44a9635951b7d2e22a85",
+  "tall-grid-anchor-0.png": "2bd5f32a86f7163e541562fc9df80368e77c726004bdb95dba94fe7cdfd65ef3",
+  "tall-grid-anchor-1.png": "f7647f97a76c01f7efca1efd93e3d96affed6ffeb768b538215dfeaf0595f659",
+  "tall-grid-anchor-2.png": "a301e681cf3a431325ad77a5c061af0c610e0cc15b2d2ef4f18ffc277c0ea2dc",
+  "tall-grid-anchor-3.png": "b612f415fa869008e8a48f0354193eb889cd91faf1e886c4d815d5ac80b062ce",
+  "tall-grid-anchor-4.png": "3bbfa3710a955f3e958df02e82410428da38667efa48f73aa53ba39ca519c70d",
+  "tall-grid-anchor-5.png": "720bbdd6a93e6e9d05868aa3c1342d941c3119cf31523a661d45b56c29cddeca"
 }
