@@ -77,6 +77,7 @@
     "mixed-upgrade-detail-1.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
     "mixed-upgrade-detail-2.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
     "selected-cost-square-glyph.png": "Native 720x1279; motivation icon recognized as SS before full cost phrase, all conditional score effects preserved",
-    "owned-custom106-cost-no-minus.png": "Native 720x1279 PrintWindow; expense field is -5 but Maa OCR returns 5. Card full effect and customization count identify option 106 level 1. No crop or resize."
+    "owned-custom106-cost-no-minus.png": "Native 720x1279 PrintWindow; expense field is -5 but Maa OCR returns 5. Card full effect and customization count identify option 106 level 1. No crop or resize.",
+    "selected-expense-no-minus.png": "Native 720x1279 PrintWindow; selected 心が跳ねるままに++ cost -2 recognized as 2; full temporary effect reconciled, magnitude remains 2. No crop or resize."
   }
 }

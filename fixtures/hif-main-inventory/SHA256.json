@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "88d9d7c231e1b57f99c1dbc090ba47cea1af65be655be8947bc0c90d14bb90d4",
+  "provenance.json": "b94d74bf134f9f10609eb3f9d2b8fba8327526c035755d9ea7998c2c60d1ed27",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -173,5 +173,6 @@
   "mixed-upgrade-detail-1.png": "9db6f38ec88dc39351fb5fbd74d555d4ef7776c52e5e35bec7498cde2eed7ef8",
   "mixed-upgrade-detail-2.png": "3eaec13b8292d757d3d8271bf183f8f6d16ca5dfa74d482afa23942f868b9897",
   "selected-cost-square-glyph.png": "25b716d6d644f077488684e4480e851fc5f007028c570d114115ddf86fbf128a",
-  "owned-custom106-cost-no-minus.png": "cbe0490ff4f6c4a7259a17362b15639ac3e83fd30397297aa086dcc72dc23d14"
+  "owned-custom106-cost-no-minus.png": "cbe0490ff4f6c4a7259a17362b15639ac3e83fd30397297aa086dcc72dc23d14",
+  "selected-expense-no-minus.png": "e00a67bf4278b98a16ebf2f2b9eddb529e4dc67a7b8a44a9635951b7d2e22a85"
 }
