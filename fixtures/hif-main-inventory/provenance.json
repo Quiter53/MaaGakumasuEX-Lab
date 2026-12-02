@@ -106,6 +106,7 @@
     "idol-soul-kana-script.png": "Native 720x1280 PrintWindow, selected アイドル魂+. OCR writes すベて using katakana ベ instead of hiragana べ. Kana script normalization preserves all numbers, effect order and conditions. No crop or resize.",
     "heart-motivation-icon-digits.png": "Native 720x1280 PrintWindow, selected 心が跳ねるままに+. Maa OCR reads the motivation icon as 155 directly beside やる気消費2. Cost 2, thresholds 50/80/100%, and wrapped score ratio 320% remain unchanged. No crop or resize.",
     "round2-bonus-light-before.png": "Native 720x1280 PrintWindow round 2 opening, before reading battle panels. Stamina 9, genki 13, score 0, remaining 12 with no bonus turns. Bright stage beams in the bonus-label ROI must not be treated as a white capsule. No crop or resize.",
-    "round2-bonus-light-after.png": "Native 720x1280 PrintWindow round 2 opening, after reading battle panels. Stamina 9, genki 13, score 0, remaining 12 with no bonus turns. Bright stage beams in the bonus-label ROI must not be treated as a white capsule. No crop or resize."
+    "round2-bonus-light-after.png": "Native 720x1280 PrintWindow round 2 opening, after reading battle panels. Stamina 9, genki 13, score 0, remaining 12 with no bonus turns. Bright stage beams in the bonus-label ROI must not be treated as a white capsule. No crop or resize.",
+    "battle-skip-misclassification.png": "Native 720x1280 PrintWindow. Valid five-card exam hand after boost drink, stamina 40, genki 147, score 23432, remaining 3+1. Upstream misses the top turn label and probes SKIP below its actual 720p position, classifying the page as skip. No crop or resize."
   }
 }
