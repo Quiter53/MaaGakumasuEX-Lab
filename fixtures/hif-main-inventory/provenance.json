@@ -62,6 +62,7 @@
     "foil-row-after-0.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
     "foil-row-after-1.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
     "foil-row-after-2.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
-    "foil-row-after-3.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize."
+    "foil-row-after-3.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "owned-support-effect-icons.png": "Native 720x1279 PrintWindow; identical 冒険心++ effect with icons OCR as 0 and 十, whose boxes cross former fixed pixel boundaries. Pair glyphs with same-row effect labels; retain numbers."
   }
 }
