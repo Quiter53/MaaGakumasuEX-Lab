@@ -103,6 +103,7 @@
     "schedule-visual-icon-digits.png": "Native 720x1280 PrintWindow, round 2 schedule. Visual is 1377; Maa OCR also reads the adjacent visual attribute icon as 93. Numeric fields exclude icon geometry. No crop or resize.",
     "pastel-motivation-icon-alphanumeric.png": "Native 720x1280 PrintWindow, selected パステル気分+. Motivation icon is OCRed as 1S2 before the full same-row phrase やる気が3以上の場合. Wrapped +4 is real effect text and must remain. No crop or resize.",
     "idol-soul-extra-use-order.png": "Native 720x1280 PrintWindow, selected アイドル魂+. All effect OCR is correct. Game renders unconditional extra card use before the delayed hand upgrade; catalog places it after. Other effect order and conditions remain binding. No crop or resize.",
-    "idol-soul-kana-script.png": "Native 720x1280 PrintWindow, selected アイドル魂+. OCR writes すベて using katakana ベ instead of hiragana べ. Kana script normalization preserves all numbers, effect order and conditions. No crop or resize."
+    "idol-soul-kana-script.png": "Native 720x1280 PrintWindow, selected アイドル魂+. OCR writes すベて using katakana ベ instead of hiragana べ. Kana script normalization preserves all numbers, effect order and conditions. No crop or resize.",
+    "heart-motivation-icon-digits.png": "Native 720x1280 PrintWindow, selected 心が跳ねるままに+. Maa OCR reads the motivation icon as 155 directly beside やる気消費2. Cost 2, thresholds 50/80/100%, and wrapped score ratio 320% remain unchanged. No crop or resize."
   }
 }
