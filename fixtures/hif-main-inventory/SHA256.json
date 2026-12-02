@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "2e900d651375d40d8e2fce66f99e46d4234a773250fce42afa0b6291fc7c661e",
+  "provenance.json": "6962ebdf62e4c29e04808982156aee4c1799d443577eec8cb44bc995cbc8f122",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -205,5 +205,7 @@
   "round2-bonus-light-after.png": "f35cab40ace5e536ef30a833f9393925fbfe4685a7f00cc6ee567282c58cd4c6",
   "battle-skip-misclassification.png": "ca1f894500c19fb570a77cd24d0fec3a288c57be44d7d741cac6c5ed8aad9b51",
   "bonus-pill-merged-stage-light.png": "3b62b92245ffff55a8c63476d6269842fac355ef27db2cc1947a2c3e99d8e577",
-  "opening-solid-stage-light.png": "e9c025a6c43cb6e13a84dc1922b7f46eafc66822078ea7103d7ea9c290e51f4d"
+  "opening-solid-stage-light.png": "e9c025a6c43cb6e13a84dc1922b7f46eafc66822078ea7103d7ea9c290e51f4d",
+  "round2-portrait-light-before.png": "3c048b74fbdee7a003c223d8f6ac316eee5908e7a10ed56ee099b7dbc031d8b2",
+  "round2-portrait-light-after.png": "ea6830d5e194c0bd252e305c28d30c3a2f3055eade22ebc0773b6de38d0f677c"
 }
