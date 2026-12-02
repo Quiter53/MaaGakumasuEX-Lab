@@ -99,6 +99,7 @@
     "score-portrait-specks-7474.png": "Native 720x1280 DMM PrintWindow. Actual score 7474, stamina 42, genki 73, remaining 7+1, good impression 44, motivation 25. Portrait white specks become a false colon under a white-only mask. No crop or resize.",
     "owned-support-stamina-discount.png": "Native 720x1280 PrintWindow first HIF battle. 止められない想い++ retains upgraded identity; support changes stamina cost from 4 to 3. Body and header badge both show 3; motivation +4, good impression +5 and extra use +1 unchanged. No crop/resize.",
     "owned-support-stamina-heart-icon.png": "Native 720x1280 PrintWindow, same discounted 止められない想い++ panel. OCR reads the red heart before 体力消費3 as C; glyph precedes the complete cost phrase on the same row. No crop/resize.",
-    "owned-title-kimi-kanji.png": "Native 720x1280 PrintWindow. Full selected title 輝くキミへ+ is OCRed as 輝くキ三へ+. Expected family 輝くキミへ, preserve one upgrade +; compare entire known catalog, not card artwork. No crop/resize."
+    "owned-title-kimi-kanji.png": "Native 720x1280 PrintWindow. Full selected title 輝くキミへ+ is OCRed as 輝くキ三へ+. Expected family 輝くキミへ, preserve one upgrade +; compare entire known catalog, not card artwork. No crop/resize.",
+    "schedule-visual-icon-digits.png": "Native 720x1280 PrintWindow, round 2 schedule. Visual is 1377; Maa OCR also reads the adjacent visual attribute icon as 93. Numeric fields exclude icon geometry. No crop or resize."
   }
 }
