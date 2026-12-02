@@ -95,6 +95,7 @@
     "inventory-top-animated-1.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
     "inventory-top-animated-2.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
     "inventory-top-animated-3.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
-    "inventory-top-animated-4.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize."
+    "inventory-top-animated-4.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
+    "score-portrait-specks-7474.png": "Native 720x1280 DMM PrintWindow. Actual score 7474, stamina 42, genki 73, remaining 7+1, good impression 44, motivation 25. Portrait white specks become a false colon under a white-only mask. No crop or resize."
   }
 }
