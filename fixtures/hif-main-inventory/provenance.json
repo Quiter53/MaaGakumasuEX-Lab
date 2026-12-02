@@ -66,6 +66,11 @@
     "owned-support-effect-icons.png": "Native 720x1279 PrintWindow; identical 冒険心++ effect with icons OCR as 0 and 十, whose boxes cross former fixed pixel boundaries. Pair glyphs with same-row effect labels; retain numbers.",
     "inventory-settled-animated-grid.png": "Native 720x1279 PrintWindow; top of 22-card drawer stationary while card foil animates and lower-right grid toggle hides an edge. Layout readiness is distinct from verified card identity.",
     "dream-extra-use-icon.png": "Native 720x1279 PrintWindow; ゆめみごこち+ selected detail. Extra-use icon is OCR +1 before the actual スキルカード使用数追加+1 label; retain true cost 1, motivation +5 and one extra use.",
-    "whimsical-generation-icon.png": "Native 720x1279 PrintWindow; 気まぐれハート+ detail has a star OCR 十 before 眠気 generation text. Full card generation and numeric effects must remain intact."
+    "whimsical-generation-icon.png": "Native 720x1279 PrintWindow; 気まぐれハート+ detail has a star OCR 十 before 眠気 generation text. Full card generation and numeric effects must remain intact.",
+    "exchange-source-585.png": "Native 720x1279 PrintWindow selected exchange source; title/upgrade separate from cost heart; upstream removal score applied only after exact title",
+    "exchange-source-713.png": "Native 720x1279 PrintWindow selected exchange source; title/upgrade separate from cost heart; upstream removal score applied only after exact title",
+    "exchange-source-136.png": "Native 720x1279 PrintWindow selected exchange source; title/upgrade separate from cost heart; upstream removal score applied only after exact title",
+    "exchange-no-selection-before.png": "Native 720x1279 PrintWindow; no selected source / return to target choice, not a verified source card",
+    "exchange-no-selection-after.png": "Native 720x1279 PrintWindow; no selected source / return to target choice, not a verified source card"
   }
 }
