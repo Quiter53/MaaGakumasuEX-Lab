@@ -108,6 +108,7 @@
     "round2-bonus-light-before.png": "Native 720x1280 PrintWindow round 2 opening, before reading battle panels. Stamina 9, genki 13, score 0, remaining 12 with no bonus turns. Bright stage beams in the bonus-label ROI must not be treated as a white capsule. No crop or resize.",
     "round2-bonus-light-after.png": "Native 720x1280 PrintWindow round 2 opening, after reading battle panels. Stamina 9, genki 13, score 0, remaining 12 with no bonus turns. Bright stage beams in the bonus-label ROI must not be treated as a white capsule. No crop or resize.",
     "battle-skip-misclassification.png": "Native 720x1280 PrintWindow. Valid five-card exam hand after boost drink, stamina 40, genki 147, score 23432, remaining 3+1. Upstream misses the top turn label and probes SKIP below its actual 720p position, classifying the page as skip. No crop or resize.",
-    "bonus-pill-merged-stage-light.png": "Native 720x1280 PrintWindow. Real +1 turn capsule touches a white stage beam. Stamina 40, genki 147, score 23432, remaining 3+1. The inner white edges and cyan text persist even when the white connected component merges with the background. No crop/resize."
+    "bonus-pill-merged-stage-light.png": "Native 720x1280 PrintWindow. Real +1 turn capsule touches a white stage beam. Stamina 40, genki 147, score 23432, remaining 3+1. The inner white edges and cyan text persist even when the white connected component merges with the background. No crop/resize.",
+    "opening-solid-stage-light.png": "Native 720x1280 PrintWindow. First battle opening: HP 9, genki 13, score 0, remaining 9. One solid white stage-light region produces two false portrait edges. No crop or resize. Game-only frame."
   }
 }
