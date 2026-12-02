@@ -101,6 +101,7 @@
     "owned-support-stamina-heart-icon.png": "Native 720x1280 PrintWindow, same discounted 止められない想い++ panel. OCR reads the red heart before 体力消費3 as C; glyph precedes the complete cost phrase on the same row. No crop/resize.",
     "owned-title-kimi-kanji.png": "Native 720x1280 PrintWindow. Full selected title 輝くキミへ+ is OCRed as 輝くキ三へ+. Expected family 輝くキミへ, preserve one upgrade +; compare entire known catalog, not card artwork. No crop/resize.",
     "schedule-visual-icon-digits.png": "Native 720x1280 PrintWindow, round 2 schedule. Visual is 1377; Maa OCR also reads the adjacent visual attribute icon as 93. Numeric fields exclude icon geometry. No crop or resize.",
-    "pastel-motivation-icon-alphanumeric.png": "Native 720x1280 PrintWindow, selected パステル気分+. Motivation icon is OCRed as 1S2 before the full same-row phrase やる気が3以上の場合. Wrapped +4 is real effect text and must remain. No crop or resize."
+    "pastel-motivation-icon-alphanumeric.png": "Native 720x1280 PrintWindow, selected パステル気分+. Motivation icon is OCRed as 1S2 before the full same-row phrase やる気が3以上の場合. Wrapped +4 is real effect text and must remain. No crop or resize.",
+    "idol-soul-extra-use-order.png": "Native 720x1280 PrintWindow, selected アイドル魂+. All effect OCR is correct. Game renders unconditional extra card use before the delayed hand upgrade; catalog places it after. Other effect order and conditions remain binding. No crop or resize."
   }
 }
