@@ -146,5 +146,17 @@
   "inventory-toggle-occluded-row.png": "7da28d7729517ebdee657439091b9cdf13b303540c80b11caa6a491cc770cd43",
   "custom106-turn-word.png": "c985359bffc9e9e00989bb56cadda75cf0c9e81ce2263ac5fd9a8e03fbd4dba1",
   "logic-counter-bright-hand.png": "19aee725b0f9add9823fea1a092c5b5372197e8f5f93df648f791656f581ea4d",
-  "logic-counter-15-19.png": "4ba5a2ca2bf359121f5a44f4a275b4997fa6b74cc41045a238e1478a18c0e9ed"
+  "logic-counter-15-19.png": "4ba5a2ca2bf359121f5a44f4a275b4997fa6b74cc41045a238e1478a18c0e9ed",
+  "owned-support-cost-enhancement.png": "55a36da262768a500d62b71bd0dce2cd9341eb475b6fc9520f83fcf0e1183c6b",
+  "round1-result-545037.png": "3dbcd84f421275080694348f865514f687642a58405a085c46f7b9e50b04515c",
+  "foil-overlap-before.png": "46ae6ab966c1a047b6cd1bedd1bb4f7fb1d057050f8e2daa95c741836a29356b",
+  "foil-overlap-after.png": "55801ea06635c7576549d78216df235b609d46239030983b880eeb9c1dc34283",
+  "foil-row-before-0.png": "0fd5ed4e27347e21103dd8a4a309d3c7e14d84104e084f434b24b976ca18a110",
+  "foil-row-before-1.png": "25e558cfd166aaac1bca14ad24f274257a943fc728597b2701c80d0398de0e9c",
+  "foil-row-before-2.png": "4150fe86ee5f1e26234e7246998f1c5d82d7dd12dad890ce776e4b3eba51dce8",
+  "foil-row-before-3.png": "f33047bbd34d49d8c4590c2895897a60022d8c1ad28f2de5dd46da35c5f3e939",
+  "foil-row-after-0.png": "55801ea06635c7576549d78216df235b609d46239030983b880eeb9c1dc34283",
+  "foil-row-after-1.png": "a1945084618d1389194d99e270ed71e7a42e9d00a86df8941f267a34a6736f32",
+  "foil-row-after-2.png": "f9595a02dfe9d4dcf5821942e96756644b54afe5c8b35808bd68d737a53dd4b1",
+  "foil-row-after-3.png": "7d12fb446385cbb36e9fa1cf180d0ed55bba3f7e24248ee97e459e6b707a4704"
 }

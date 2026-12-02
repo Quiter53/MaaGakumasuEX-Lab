@@ -50,6 +50,18 @@
     "inventory-toggle-occluded-row.png": "Native 720x1279 PrintWindow; 19-card battle inventory. Lower-right layout button occludes fourth card edge; observed rows 3/4/3, lower partial row must be revisited while keeping the preceding full row.",
     "custom106-turn-word.png": "Native 720x1279 PrintWindow; びしっとキメ顔+ option 106 effect; OCR 4夕ーン must retain duration 4 and map the katakana turn word. Icon O is separate from condition.",
     "logic-counter-bright-hand.png": "Native 720x1279 PrintWindow; first turn good impression 6 and motivation 12; white hand beside 6 was read as trailing 1. Counter dark outlines distinguish glyphs from the animated background.",
-    "logic-counter-15-19.png": "Native 720x1279 PrintWindow; real counters 15 and 19. Regression against dropping the 5 when separating white HUD text from the backdrop."
+    "logic-counter-15-19.png": "Native 720x1279 PrintWindow; real counters 15 and 19. Regression against dropping the 5 when separating white HUD text from the backdrop.",
+    "owned-support-cost-enhancement.png": "Native 720x1279 PrintWindow; round 2 owned drawer shows genuine support-enhanced 冒険心++, good impression +7, additional use +1, draw, sleep generation, cost -1. Permanent upgraded catalog identity is separate from current effect.",
+    "round1-result-545037.png": "Native 720x1279 PrintWindow; round 1 acquired score 545037; separate evaluation 383704.",
+    "foil-overlap-before.png": "Native 720x1279 PrintWindow; same complete row before/after scrolling. Animated foil of 夏夜に咲く思い出+ changes central pixels; full selected-card titles remain identical.",
+    "foil-overlap-after.png": "Native 720x1279 PrintWindow; same complete row before/after scrolling. Animated foil of 夏夜に咲く思い出+ changes central pixels; full selected-card titles remain identical.",
+    "foil-row-before-0.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-before-1.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-before-2.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-before-3.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-after-0.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-after-1.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-after-2.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize.",
+    "foil-row-after-3.png": "Native 720x1279 PrintWindow; selected full title for overlap row. Collected from the failed animated foil overlap; no crop or resize."
   }
 }
