@@ -97,6 +97,7 @@
     "inventory-top-animated-3.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
     "inventory-top-animated-4.png": "Native 720x1280 PrintWindow, second HIF battle drawer after consecutive backward drags. All frames at top; foil animation and toggle-occluded bottom row alternate 3/4/3 and 3/4/4. Frame 4 has ambiguous scrollbar; others positively confirm top. No crop/resize.",
     "score-portrait-specks-7474.png": "Native 720x1280 DMM PrintWindow. Actual score 7474, stamina 42, genki 73, remaining 7+1, good impression 44, motivation 25. Portrait white specks become a false colon under a white-only mask. No crop or resize.",
-    "owned-support-stamina-discount.png": "Native 720x1280 PrintWindow first HIF battle. 止められない想い++ retains upgraded identity; support changes stamina cost from 4 to 3. Body and header badge both show 3; motivation +4, good impression +5 and extra use +1 unchanged. No crop/resize."
+    "owned-support-stamina-discount.png": "Native 720x1280 PrintWindow first HIF battle. 止められない想い++ retains upgraded identity; support changes stamina cost from 4 to 3. Body and header badge both show 3; motivation +4, good impression +5 and extra use +1 unchanged. No crop/resize.",
+    "owned-support-stamina-heart-icon.png": "Native 720x1280 PrintWindow, same discounted 止められない想い++ panel. OCR reads the red heart before 体力消費3 as C; glyph precedes the complete cost phrase on the same row. No crop/resize."
   }
 }
