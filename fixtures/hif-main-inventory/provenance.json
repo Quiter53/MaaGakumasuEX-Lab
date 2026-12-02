@@ -84,6 +84,9 @@
     "tall-grid-anchor-2.png": "Native 720x1279 PrintWindow; same lower drawer page, tall NN anchor from card animation intermittently hid the overlap row. Expected 4/4/2 measured tiles; no crop or resize.",
     "tall-grid-anchor-3.png": "Native 720x1279 PrintWindow; same lower drawer page, tall NN anchor from card animation intermittently hid the overlap row. Expected 4/4/2 measured tiles; no crop or resize.",
     "tall-grid-anchor-4.png": "Native 720x1279 PrintWindow; same lower drawer page, tall NN anchor from card animation intermittently hid the overlap row. Expected 4/4/2 measured tiles; no crop or resize.",
-    "tall-grid-anchor-5.png": "Native 720x1279 PrintWindow; same lower drawer page, tall NN anchor from card animation intermittently hid the overlap row. Expected 4/4/2 measured tiles; no crop or resize."
+    "tall-grid-anchor-5.png": "Native 720x1279 PrintWindow; same lower drawer page, tall NN anchor from card animation intermittently hid the overlap row. Expected 4/4/2 measured tiles; no crop or resize.",
+    "reward-selection-0.png": "Native 720x1280 PrintWindow, HIF supply reward; selected slots 0/1/2. Replayed selection acknowledgement and full-title OCR. Game-only; no crop or resize.",
+    "reward-selection-1.png": "Native 720x1280 PrintWindow, HIF supply reward; selected slots 0/1/2. Replayed selection acknowledgement and full-title OCR. Game-only; no crop or resize.",
+    "reward-selection-2.png": "Native 720x1280 PrintWindow, HIF supply reward; selected slots 0/1/2. Replayed selection acknowledgement and full-title OCR. Game-only; no crop or resize."
   }
 }
