@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "82e71c26294b48cdf244244a200dc181381f0c4c25e04a796460d465bd7c295d",
+  "provenance.json": "92b9fa38b7b28b061243bae886152d5338c5041e1faa133893f61751ba8c8de5",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -186,5 +186,10 @@
   "reward-selection-2.png": "30afc60853fab6f39db9587dad511a9596d33d4e68b3202a8a0236a3b620e7c5",
   "reward-foil-glint.png": "f87efaf494c85341e7e42078acfa59135dbee4d08c84b0244845b0da1fbe9e03",
   "reward-foil-settled.png": "a47ff18bfb0297b8c44eab9dee5c0c1fdc7f40cc1cf66b3ac9405c4932539d03",
-  "reward-foil-target.png": "e67c359a17ac41fe933dda8b66aecb74de2efaf9d61010fd138a47e93f96fa0c"
+  "reward-foil-target.png": "e67c359a17ac41fe933dda8b66aecb74de2efaf9d61010fd138a47e93f96fa0c",
+  "inventory-top-animated-0.png": "c7774f221c3c19caaf37aa1fa70858b667878b567840c7321ee8fb47052bf748",
+  "inventory-top-animated-1.png": "27fb9d5c91206d36930bc0a41a8d2a02f0b796d49d99c88cd11425229921d669",
+  "inventory-top-animated-2.png": "8f35a222aa14adf1c6be43ac639628fc1172931c6e9e138cb5f72c6fdf5b0cbd",
+  "inventory-top-animated-3.png": "26682c42801f891f11e8c18058b600a378395c5eb1e6d0356b962ef1cf46c586",
+  "inventory-top-animated-4.png": "d37b4a9734c1d1ca68575aad6de342b2fd0ebbffae0b11df3ea219a707d4b343"
 }
