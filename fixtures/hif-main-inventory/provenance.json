@@ -71,6 +71,11 @@
     "exchange-source-713.png": "Native 720x1279 PrintWindow selected exchange source; title/upgrade separate from cost heart; upstream removal score applied only after exact title",
     "exchange-source-136.png": "Native 720x1279 PrintWindow selected exchange source; title/upgrade separate from cost heart; upstream removal score applied only after exact title",
     "exchange-no-selection-before.png": "Native 720x1279 PrintWindow; no selected source / return to target choice, not a verified source card",
-    "exchange-no-selection-after.png": "Native 720x1279 PrintWindow; no selected source / return to target choice, not a verified source card"
+    "exchange-no-selection-after.png": "Native 720x1279 PrintWindow; no selected source / return to target choice, not a verified source card",
+    "mixed-upgrade-hand.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
+    "mixed-upgrade-detail-0.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
+    "mixed-upgrade-detail-1.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
+    "mixed-upgrade-detail-2.png": "Native 720x1279 PrintWindow; Sleep plus base/owned-upgraded motivation card family, support-enhanced ++ observed in hand",
+    "selected-cost-square-glyph.png": "Native 720x1279; motivation icon recognized as SS before full cost phrase, all conditional score effects preserved"
   }
 }

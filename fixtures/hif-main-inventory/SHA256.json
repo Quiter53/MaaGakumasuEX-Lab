@@ -74,7 +74,7 @@
   "preparation-day6-separator.png": "670edc508a87dff85851e684adb4a4d18d391afc09153ff05912778e91b60d2a",
   "profile-rank-number-joined.png": "8b82674381b2dc8c74cc1dc6402084b868837e668b3a3957ac93204b122c1a94",
   "profile.json": "7ca705ff92ffb05d28486a65dd22280ecde29b59916ca73127a19a7de122d28d",
-  "provenance.json": "1a272f113e3c1ff89072f6a9d3ee9885fbb80dff5be82e9c87ceea4745a13fda",
+  "provenance.json": "8c4ca730d756e17ad1f70c759dd4756dcea77e1e15afad0272ea7f68c597b5d3",
   "rank-three-score-overlap.png": "4e152d76d9c248da86511b1e56dfe6b29182a94ce6f73591e210052facdd66bf",
   "README.md": "bac8327d2237ff057190424fd8440c64757e6df2ad1b49547cce07df110017b5",
   "round1-result-155420.png": "d94bcebc6560d7e25e5c7d1a7a3ca807539ffd19019e1126fc985405f88fd074",
@@ -167,5 +167,10 @@
   "exchange-source-713.png": "51dd82e40190b983fcff3632e3efb36643cd74eefa9143cddabbccabf767a513",
   "exchange-source-136.png": "71d4209919a19f58c651ce489d3c52b47c76c9f14b79bb4f7fef1343791aa4e4",
   "exchange-no-selection-before.png": "9aff1183d6edd52d714df3e2476286d6856d610e4c429b3da578d35a2320affc",
-  "exchange-no-selection-after.png": "656ee5a825af7b2cb5b71d9aae600eeaf608c0f0c9f887880aa5fabed939f939"
+  "exchange-no-selection-after.png": "656ee5a825af7b2cb5b71d9aae600eeaf608c0f0c9f887880aa5fabed939f939",
+  "mixed-upgrade-hand.png": "12492a28fe890101d2cd0b4fb4140e03b67213cf29a51114b421acf437f2b7f4",
+  "mixed-upgrade-detail-0.png": "42507cdab3de23cb70bd4aee3b64358d1096f5416cdddb49a2471ef5838451f8",
+  "mixed-upgrade-detail-1.png": "9db6f38ec88dc39351fb5fbd74d555d4ef7776c52e5e35bec7498cde2eed7ef8",
+  "mixed-upgrade-detail-2.png": "3eaec13b8292d757d3d8271bf183f8f6d16ca5dfa74d482afa23942f868b9897",
+  "selected-cost-square-glyph.png": "25b716d6d644f077488684e4480e851fc5f007028c570d114115ddf86fbf128a"
 }
