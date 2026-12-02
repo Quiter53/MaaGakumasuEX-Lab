@@ -435,6 +435,13 @@ def main():
                 raise
         detail_runner = source / "tests/run_auto_gakumas_detail_replay.py"
         inventory_runner = source / "tests/run_policy_inventory_replay.py"
+        corpus_runner = source / "tests/run_auto_gakumas_details_corpus.py"
+        if corpus_runner.is_file():
+            corpus = ROOT / "fixtures/hif-main-details"
+            verify_fixture_set(corpus)
+            run([args.python, corpus_runner, "--source", args.upstream.resolve(),
+                 "--fixtures", corpus, "--output", output / "main-card-details.json"],
+                cwd=source, output=output)
         if inventory_runner.is_file():
             inventory = ROOT / "fixtures/hif-main-inventory"
             verify_fixture_set(inventory)

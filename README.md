@@ -154,3 +154,5 @@ Python 回归同时检查延迟强化动画：使用原始游戏帧和 MaaFramew
 选拔结算回归覆盖保存胚子、返回主页确认和单次培育计数；原始截图随 Lab 保存，自动重放实际流水线。
 
 HIF 本战新增[自动资料采集样本](fixtures/hif-main-inventory/README.md)。`policy-frame` 重跑持有卡、专精、回忆、P 道具、回合表和状态读取，并覆盖结算接续和动画遮挡。头像筛选样本位于 `fixtures/hif-memory-filter`，由 Python 回归入口自动执行。
+
+`fixtures/hif-main-details` 保存两场本战的 141 张原始出牌详情图，以及卡牌身份、选中位置和 SHA256。`policy-frame` 会逐张经过 MaaFramework OCR 和实际效果解析，覆盖临时强化、费用变化、生成的「眠気」及正文旁图标；迁移后直接重跑同一条命令。
