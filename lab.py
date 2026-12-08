@@ -355,8 +355,12 @@ def main():
         if hif_drinks.is_file():
             fixtures = ROOT / "fixtures/hif-drink-capacity"
             verify_fixture_set(fixtures)
+            feedback = (["--feedback", fixtures / "duplicate-vinegar-window.png"]
+                        if "'--feedback'" in hif_drinks.read_text(encoding="utf-8") else [])
+            negative = (["--non-target", ROOT / "fixtures/hif-selection-route/qualifier-home-confirm.png"]
+                        if "'--non-target'" in hif_drinks.read_text(encoding="utf-8") else [])
             run([sys.executable, hif_drinks, "--top", fixtures / "overflow-top.png", "--bottom", fixtures / "overflow-bottom.png",
-                 "--output", output / "hif-drink-capacity.json"], cwd=source, output=output)
+                 "--output", output / "hif-drink-capacity.json", *feedback, *negative], cwd=source, output=output)
         drink_reward = source / "tools/replay_drink_reward.py"
         if drink_reward.is_file():
             fixtures = ROOT / "fixtures/hif-drink-reward"

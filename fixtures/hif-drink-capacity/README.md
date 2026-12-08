@@ -11,3 +11,9 @@
 ```powershell
 .\.venv\Scripts\python.exe <产品源码>/tools/replay_drink_overflow.py --top fixtures/hif-drink-capacity/overflow-top.png --bottom fixtures/hif-drink-capacity/overflow-bottom.png --output outputs/hif-drink-capacity.json
 ```
+
+## 重复黑醋与列表末端
+
+`duplicate-vinegar-window.png` 为 2026-12-08 用户反馈的窗口截图（570×1017），不是设备原图。没有昵称、签名或账号标识，右下角保留远程画面性能浮层。回放明确裁切 `(8,35,558,1013)` 后缩放为 720×1280；验证上限页、未勾选果汁、两瓶已勾选黑醋及滚动条，不能据此声称验证了未提供的滚动后原图。日志确认末端文字移动约 27 像素而瓶间距约 252 像素；产品测试覆盖重复行的多解位移、稳定滚动条消歧、弹性变化拒绝，以及外层失败回跳。
+
+回放同时将这三帧交给实际错误恢复路径：Maa 识别剩余数量和「残す」按钮，记录模拟点击坐标，再用非目标实图检查退出判定与误点拒绝。没有连接用户设备；点击和页面切换由离线控制器模拟。
