@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>HIF 选拔 · 牌组与审查线</title>
+<style>
+:root{color-scheme:light;--ink:#142c38;--dim:#506472;--border:#dbe5e7;--teal:#047a70;--pale:#e4f6f2}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1216px;margin:0 auto;padding:32px 28px 64px}header,.row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.02em}h2{font-size:19px}small,.sub,summary{color:var(--dim)}
+small,.sub{font-size:13px}.cap{color:var(--teal);letter-spacing:.13em;font-weight:700;font-size:12px}
+section,details{background:white;border:1px solid var(--border);border-radius:16px;margin-top:18px;padding:20px 22px}
+button,select{cursor:pointer;font:inherit;border-radius:8px;padding:7px 12px;border:1px solid var(--border);color:inherit;background:#fff}
+button[aria-pressed=true]{border-color:var(--teal);color:white;background:var(--teal)}button:hover,select:hover{border-color:var(--teal)}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tools{margin:22px 0 8px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+th{font-size:13px;color:var(--dim);font-weight:500;background:#f7f9fa}th:first-child,td:first-child{text-align:left}
+tr.active{background:var(--pale)}td button{padding:2px 0;border:none;background:transparent;font-weight:600;color:var(--teal)}
+th:first-child,td:first-child{position:sticky;left:0;background:white;z-index:1}th:first-child{background:#f7f9fa}tr.active td:first-child{background:var(--pale)}
+.keyline{margin-top:9px;color:var(--teal);font-size:14px}
+.bar{height:5px;border-radius:4px;background:#dfebed;min-width:100px}.bar b{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 14px}.tag{padding:4px 9px;border-radius:6px;background:#edf2f4;font-size:14px}
+.loop{background:#dff4ef;color:#075d54}.bad,.notice{background:#fff1dc;color:#874512}.notice{padding:10px 12px;border-radius:9px;margin:10px 0}
+.summary{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:15px}.legend{margin:10px 0 2px}
+.step{display:grid;grid-template-columns:145px minmax(0,1fr) 152px;gap:15px;padding:13px 0;border-top:1px solid var(--border)}
+.step .sub:last-child{text-align:right}.step .desc{color:var(--dim);font-size:13px;margin:1px 0 5px}
+.step .verb{font-weight:600;color:var(--teal);margin-right:9px}.step .desc:last-child{margin-bottom:0}
+#days{margin-top:12px}summary{cursor:pointer}li{margin:7px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:720px){main{padding:20px 12px}section,details{padding:14px}.summary,.step{grid-template-columns:1fr;gap:7px}.step .sub:last-child{text-align:left}h1{font-size:26px}button{font-size:14px}}
+.examgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:13px}
+.exam{border:1px solid var(--border);background:#fbfdfd;border-radius:11px;padding:13px 15px;font-variant-numeric:tabular-nums}
+.exam strong,.exam .pair{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exam .pair{font-size:13px;color:var(--dim);margin:9px 0 4px}.exam strong span{color:var(--teal)}
+.exam .fixed b{background:#8097ae}.exam .bar{height:7px}.exam .sub{margin-top:9px}
+.examlines{margin-top:20px}.examlines .keyline{margin:0}.examlines td{font-size:14px}
+#policy{overflow-wrap:anywhere}.metric-note{font-size:13px;line-height:1.6;color:var(--dim);margin-top:11px}
+.scroll-note{display:none}
+@media(max-width:1140px){.scroll-note{display:block;color:var(--dim);font-size:12px;margin-top:9px}
+th,td,.examlines td{padding:10px 8px;font-size:13px}th:first-child,td:first-child{box-shadow:1px 0 var(--border)}
+.scroll{scrollbar-width:thin;scrollbar-color:#9ebcb9 #eef5f5}}
+</style>
+<main>
+<header>
+<div><div class="cap">MAAGAKUMASU EX　/　LAB</div><h1>HIF 选拔 · 牌组与审查线</h1><p class="sub" id="intro"></p></div>
+<div class="controls"><label for="career">职业</label><select id="career"></select></div>
+</header>
+<section>
+<div class="row"><h2>同一批候选下的路线差异</h2><label class="sub"><input type="checkbox" id="matched" checked> 仅统计所有路线都走完的种子</label></div>
+<p class="scroll-note">左右滑动查看循环、目标和星数</p>
+<div class="scroll" tabindex="0" aria-label="四条路线的牌组对照"><table>
+<thead><tr><th>点击路线查看详情</th><th>走完 / 总数</th><th>总张数</th><th>一次性</th><th>非核心循环</th><th>眠気</th><th>新增目标</th><th>目标命中</th><th>杂金彩种类</th><th>删除</th><th>基础星数</th></tr></thead>
+<tbody id="routes"></tbody></table></div>
+<p id="cohort" class="sub"></p>
+<p id="paired" class="keyline"></p>
+<p id="warnings" class="sub"></p>
+</section>
+<section>
+<div class="row"><h2 id="examtitle">三色单圈</h2><span class="sub" id="examcount"></span></div>
+<div class="examgrid" id="coverage"></div>
+<p class="keyline" id="comparison"></p>
+<p class="metric-note">达线率统计考前 Vo、Da、Vi 同时达到单圈的局数占比。参照组按审查顺序选 SP、授业固定第一色。两组使用相同的候选和考试得分，无法由此推断实战通关率。</p>
+<div class="examlines">
+<div class="row"><strong>只切换选课取舍</strong><span class="sub" id="courseCount"></span></div>
+<p class="scroll-note">左右滑动比较 SP 次数、星数和最终牌组</p>
+<div class="scroll" tabindex="0" aria-label="两种选课方式的配对结果"><table>
+<thead><tr><th>选课取舍</th><th>三场全达线</th><th>仅本项达线</th><th>平均 SP</th><th>平均缺口</th><th>考前 ≥ 550 星</th><th>目标命中</th><th>非核心循环</th></tr></thead>
+<tbody id="coursePairs"></tbody></table></div>
+<p class="sub" id="courseDelta"></p>
+</div>
+</section>
+<section>
+<div class="row"><div><span class="cap" id="context"></span><h2 id="selected"></h2></div>
+<div class="controls"><label for="seed">样本种子</label><select id="seed"></select></div></div>
+<div id="message" role="status"></div>
+<div class="summary">
+<div><strong id="size"></strong><div class="tags" id="deck"></div><span class="sub">绿色为核心循环牌，橙色为非核心循环牌。灰色为一次性牌，含眠気。</span></div>
+<div><strong>起手自带目标</strong><div class="tags" id="initialGoals"></div>
+<strong>新命中并保留</strong><div class="tags" id="newGoals"></div>
+<strong>仍缺的目标或强化版本</strong><div class="tags" id="missing"></div>
+<strong>非目标金彩</strong><div class="tags" id="outside"></div></div>
+</div>
+<div class="examlines">
+<div class="row"><strong>本局考前对照</strong><span class="sub" id="review"></span></div>
+<p class="scroll-note">左右滑动查看缺口和考试奖励</p>
+<div class="scroll" tabindex="0" aria-label="三场考前属性和单圈线"><table>
+<thead><tr><th>考试</th><th>三色单圈线</th><th>路线属性</th><th>路线缺口</th><th>参照缺口</th><th>星数 / 参考</th><th>输入分数</th><th>考后增加</th></tr></thead>
+<tbody id="exams"></tbody>
+</table></div>
+<p class="sub">三色数值均按 Vo / Da / Vi 排列。考试奖励在判定本次单圈后计入。</p>
+<p class="keyline" id="courseSwitch"></p>
+</div>
+<details><summary>查看本局起手与场景参数</summary><pre id="setup"></pre></details>
+</section>
+<section>
+<div class="row"><h2>逐日决策</h2><label class="sub"><input type="checkbox" id="only"> 只看换牌、重抽、删除和跳过</label></div>
+<div id="days"></div>
+</section>
+<details open><summary>模拟边界与计数方法</summary><ul id="notes"></ul><small id="policy"></small></details>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const byId=id=>document.getElementById(id);
+function add(parent,tag,text="",cls="") {
+  const node=document.createElement(tag);
+  node.textContent=text; if(cls)node.className=cls;
+  parent.appendChild(node); return node;
+}
+const career=byId("career"), seed=byId("seed");
+for(const c of Object.keys(data.setups))add(career,"option",c);
+for(const n of data.sample_seeds)add(seed,"option",String(n));
+for(const note of data.assumptions)add(byId("notes"),"li",note);
+byId("intro").textContent="每路线 "+data.runs+" 个种子　·　离线推演，考试分数来自场景输入";
+byId("policy").textContent="牌组策略 SHA-256　"+data.policySHA256+"　选课策略 SHA-256　"+data.examSHA256;
+let route=Object.keys(data.routes)[0];
+const modes={review:"三色达线优先",sp:"SP 优先"};
+function compareCourses(stats){
+  const n=stats.completed, rows=byId("coursePairs"), current=data.setups[career.value].course_priority;
+  rows.replaceChildren();
+  byId("courseCount").textContent="两种设置均走完 "+n+" / "+stats.runs+" 组";
+  const note=byId("courseDelta");
+  if(!n){note.textContent="当前筛选内没有两种设置都走完的样本。";return}
+  const pct=count=>(100*count/n).toFixed(1)+"%", mean=count=>(count/n).toFixed(2);
+  for(const k of ["review","sp"]){
+    const s=stats[k], row=add(rows,"tr","",k===current?"active":"");
+    const values=[modes[k],pct(s.all_circles),s.exclusive+" 局",mean(s.sp_taken),mean(s.gap),pct(s.stars_q3),mean(s.goal_hits),mean(s.noncore_repeat)];
+    for(const value of values)add(row,"td",value);
+  }
+  const r=stats.review, s=stats.sp;
+  const delta=(value,scale,places)=>(value>0?"+":"")+(scale*value/n).toFixed(places);
+  note.textContent="从 SP 优先改为三色达线优先，三场全达线占比变化 "+delta(r.all_circles-s.all_circles,100,1)+" 个百分点，平均 SP 次数变化 "+delta(r.sp_taken-s.sp_taken,1,2)+"。高亮行为当前设置。";
+}
+function coverage(sample){
+  const root=byId("coverage"),m=sample.metrics;
+  compareCourses(sample.courses);
+  root.replaceChildren();
+  byId("examtitle").textContent=data.routes[route]+" · "+modes[data.setups[career.value].course_priority];
+  byId("examcount").textContent=sample.completed+" 组配对选课";
+  byId("comparison").textContent="";
+  if(!sample.completed){add(root,"p","没有可比较的完整样本。","sub");return}
+  const pct=v=>(100*v.mean).toFixed(1)+"%";
+  for(const [label,key,ref] of [["第一场","q1","fixed_q1"],["第二场","q2","fixed_q2"],["第三场","q3","fixed_q3"],["三场全达线","all_circles","fixed_circles"]]){
+    const box=add(root,"div","","exam"), title=add(box,"strong",label);
+    add(title,"span",pct(m[key]));
+    for(const [name,field,cls] of [["当前选课",key,""],["固定参照",ref,"fixed"]]){
+      add(add(box,"div",name,"pair"),"span",pct(m[field]));
+      const bar=add(box,"div","","bar "+cls);
+      add(bar,"b").style.width=pct(m[field]);
+    }
+    add(box,"p",key==="all_circles"?"累计缺口均值 "+m.gap.mean.toFixed(1)+" / 参照 "+m.fixed_gap.mean.toFixed(1):"星数达参考线 "+pct(m["stars_"+key]),"sub");
+  }
+  byId("comparison").textContent="当前选课单独达成三场 "+pct(m.saved)+"　·　仅参照达成 "+pct(m.lost)+"　·　平均选 SP "+m.sp_taken.mean.toFixed(2)+" / "+m.sp_available.mean.toFixed(2)+" 次";
+}
+function overview(){
+  const stats=data.summary[career.value], rows=byId("routes"), paired=byId("matched").checked;
+  rows.replaceChildren();
+  const warnings=[];
+  for(const [k,label] of Object.entries(data.routes)){
+    const s=stats[k], source=paired?s.paired:s, values=source.metrics;
+    const tr=add(rows,"tr","",""); if(k===route)tr.className="active";
+    const button=add(add(tr,"td"),"button",label);
+    button.setAttribute("aria-label","查看"+label);
+    button.onclick=()=>{route=k;draw()};
+    add(tr,"td",s.completed+" / "+s.runs);
+    for(const key of ["size","once","noncore_repeat","trouble","new_goals","goal_hits","outside_gold","deletes","stars"]){
+      const metric=values[key], td=add(tr,"td",metric?metric.mean.toFixed(2):"—");
+      if(!metric)continue;
+      if(key==="goal_hits")td.append(" / "+values.goals.max);
+      if(key==="noncore_repeat"){
+        const bar=add(td,"div","","bar");
+        add(bar,"b").style.width=Math.min(100,metric.mean*25)+"%";
+      }
+      td.title="中位数 "+metric.median+"　范围 "+metric.min+" 至 "+metric.max;
+    }
+    for(const [reason,count] of Object.entries(s.stops))warnings.push(label+" 有 "+count+" 局因「"+reason+"」停留");
+  }
+  byId("cohort").textContent=(paired?"共同走完 "+stats[route].paired.completed+" 局":"按各路线走完的局数分别统计")+"。数值为均值，悬停可见中位数和范围。目标按牌名和强化条件核对。";
+  byId("warnings").textContent=warnings.join("。");
+  const sample=paired?stats[route].paired:stats[route], combo=data.setups[career.value].combo;
+  coverage(sample);
+  const line=[data.routes[route]];
+  if(sample.completed){
+    const m=sample.metrics;
+    if(m.goals.max)line.push("目标全齐 "+(m.all_goals.mean*100).toFixed(1)+"%");
+    if(combo)line.push("国民＋"+combo+" 成对 "+(m.national_pair.mean*100).toFixed(1)+"%");
+    line.push("平均重抽 "+m.rerolls.mean.toFixed(2)+" 次","平均剩余 "+m.points.mean.toFixed(1)+" P");
+  }else line.push("当前统计范围内没有走完的样本");
+  byId("paired").textContent=line.join("　·　");
+}
+function tags(id,items,css=()=>""){
+  const node=byId(id); node.replaceChildren();
+  for(const item of items)add(node,"span",item,"tag "+css(item));
+  if(!items.length)add(node,"span","无","sub");
+}
+function details(){
+  const trial=data.examples.find(r=>r.career===career.value&&r.route===route&&r.seed===Number(seed.value));
+  const m=trial.measures;
+  byId("selected").textContent=data.routes[route]+" · "+career.value;
+  byId("context").textContent=trial.stopped?"第 "+trial.days.at(-1).day+" 日停留":"第 20 日 · 选拔结束";
+  const message=byId("message");message.replaceChildren();
+  if(trial.stopped)add(message,"div",trial.stopped,"notice");
+  byId("size").textContent="牌组 "+m.size+" 张，循环 "+m.repeat+" 张，非核心循环 "+m.noncore_repeat+" 张";
+  tags("deck",trial.deck,n=>trial.noncore.includes(n)?"bad":trial.loop.includes(n)?"loop":"");
+  tags("initialGoals",trial.initial_goals);tags("newGoals",trial.new_goals,()=>"loop");
+  tags("missing",trial.missing,()=>"bad");tags("outside",trial.outside);
+  const cfg={...data.setups[career.value],...trial.conditions}, exams=byId("exams");
+  byId("review").textContent=({balanced:"均衡",peak:"单极",either:"两型取高"})[cfg.review]+"　"+cfg.order.join(" › ")+"　起手 "+cfg.stat_initial.join("/");
+  exams.replaceChildren();
+  for(const q of trial.exams){
+    const tr=add(exams,"tr");
+    add(tr,"td","Q"+q.exam);
+    for(const arr of [q.line,q.stats])add(tr,"td",arr.join(" / "));
+    for(const arr of [q.missing,q.control_missing])add(tr,"td",arr.some(Boolean)?arr.join(" / "):"三色 ○",arr.some(Boolean)?"bad":"loop");
+    add(tr,"td",q.stars+" / "+q.star_goal);
+    add(tr,"td",q.scores.reduce((a,b)=>a+b,0).toLocaleString("zh-CN"));
+    add(tr,"td",q.gain.join(" / "));
+  }
+  if(!trial.exams.length)add(add(exams,"tr"),"td","未到首考","sub");
+  const alt=trial.alternative, result=byId("courseSwitch");
+  const change=alt.changes.map(c=>"第 "+c.day+" 天 "+c.current+" → "+c.other).join("，");
+  const outcome=alt.stopped?"停留于「"+alt.stopped+"」":alt.measures.sp_taken+" 次 SP，三场累计缺口 "+alt.measures.gap+"，目标命中 "+alt.measures.goal_hits+" 张";
+  result.textContent="改成"+modes[alt.course_priority]+"，"+(change||"共同完成的课程选择相同")+"。另一路"+outcome+"。";
+  byId("setup").textContent=JSON.stringify(cfg,null,2);
+  const days=byId("days");days.replaceChildren();
+  for(const day of trial.days){
+    const events=day.events.filter(e=>!byId("only").checked||/换牌|重抽|删除|跳过|除去|停留/.test(e.action));
+    if(byId("only").checked&&!events.length)continue;
+    const step=add(days,"div","","step");add(step,"strong","第 "+day.day+" 日 · "+day.activity);
+    const lines=add(step,"div");
+    for(const e of events){
+      const line=add(lines,"div");add(line,"span",e.action,"verb");
+      line.append([e.drop,e.take].filter(Boolean).join(" → ")+(e.take||e.drop?"　":"")+e.reason);
+      if(e.offers.length)add(lines,"div","候选　"+e.offers.join("　/　"),"desc");
+      if(e.review){
+        const q=e.review;
+        const opts=q.choices.map(c=>c.color+(c.sp?" SP":"")+(c.sub?" + "+c.sub:""));
+        add(lines,"div","课程　"+opts.join("　/　")+"。选前缺口 "+q.gap.join("/")+"，按剩余普通课和授业预计能到 "+q.forecast.join("/"),"desc");
+      }
+    }
+    const status=add(step,"div",day.size+" 张　"+day.points+" P　余抽 "+day.refresh+"　体力 "+day.hp,"sub");
+    add(status,"div","星数 "+day.stars+"　徽章剩 "+day.patch);
+  }
+  if(!days.children.length)add(days,"p","该样本没有符合筛选条件的决策。","sub");
+}
+function draw(){overview();details()}
+career.onchange=draw; seed.onchange=details; byId("only").onchange=details; byId("matched").onchange=overview; draw();
+</script>
+</html>

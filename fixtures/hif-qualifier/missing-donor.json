@@ -1,0 +1,21 @@
+{
+  "career": "集中",
+  "setup": {
+    "targets": [
+      {
+        "name": "存在感",
+        "upgrade": "upgraded"
+      }
+    ],
+    "refresh": 0,
+    "offers": {
+      "1.supply.0": [
+        "ハイタッチ",
+        "愛嬌"
+      ],
+      "3.change.0": [
+        "存在感"
+      ]
+    }
+  }
+}

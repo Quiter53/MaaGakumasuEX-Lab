@@ -3,12 +3,12 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "source"
@@ -201,10 +201,13 @@ def ui_fixture(source, staging, suite):
         shutil.copytree(source / "assets", staging, dirs_exist_ok=True)
     else:
         for name in ("config", "card_library", "data", "lang", "tasks"):
-            shutil.copytree(source / "assets" / name, staging / name)
+            ignore = shutil.ignore_patterns("card_rules.json") if suite == "CardRulesUi" and name == "config" else None
+            shutil.copytree(source / "assets" / name, staging / name, ignore=ignore)
         shutil.copyfile(source / "assets/interface.json", staging / "interface.json")
     if suite == "CardRulesUi":
-        shutil.copyfile(source / "agent/custom/card_rules.defaults.json", staging / "config/card_rules.json")
+        (staging / "agent/custom").mkdir(parents=True)
+        shutil.copyfile(source / "agent/custom/card_rules.defaults.json", staging / "agent/custom/card_rules.defaults.json")
+        shutil.copyfile(source / "assets/config/card_rules.json", staging / "data/card_rules.release.json")
     if suite == "NativeShots":
         custom = staging / "agent/custom"
         custom.mkdir(parents=True, exist_ok=True)
@@ -269,6 +272,17 @@ def main():
                         help="Source checkout to test (default: pinned source submodule)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prepare", help="Restore verified replay fixtures into the selected source checkout")
+    hif = sub.add_parser("hif-qualifier", help="Compare qualifier decks on the same offline offers")
+    hif.add_argument("--output", type=Path, required=True)
+    hif.add_argument("--runs", type=int, default=100, help="Paired seeds per career and route")
+    hif.add_argument("--seed", type=int, default=0, help="First seed")
+    hif.add_argument("--career", default="all", help="好调 / 集中 / 好印象 / 干劲 / 强气 / 全力 / all")
+    hif.add_argument("--route", default="all", choices=["all", "score", "ss", "main", "side"])
+    hif.add_argument("--scenario", type=Path, help="Optional UTF-8 JSON with fixed offers and loadout")
+    opening = sub.add_parser("hif-opening", help="Replay HIF qualifier cards, Da SP and optional retirement screens offline")
+    opening.add_argument("--output", type=Path, required=True)
+    opening.add_argument("--opening-frames", type=Path, help="Optional private directory with first.png, menu.png and retire.png")
+    opening.add_argument("--home", type=Path, help="Idle home screenshot, required with --opening-frames")
     test = sub.add_parser("test", help="Run all existing Python regressions")
     test.add_argument("--output", type=Path, default=ROOT / "outputs/test")
     test.add_argument("--vectors", type=Path, help="native-policy-vectors.json from CardRulesUi")
@@ -308,6 +322,27 @@ def main():
         parser.error("Source checkout is missing agent; select --source or initialize the source submodule")
     if args.command == "prepare":
         prepare(source)
+    elif args.command == "hif-opening":
+        if bool(args.opening_frames) != bool(args.home):
+            parser.error("--opening-frames and --home must be provided together")
+        output = args.output.resolve()
+        provenance(output, source)
+        command = [sys.executable, ROOT / "tools/replay_hif_opening.py", "--source", source]
+        if args.home:
+            command += ["--opening-frames", args.opening_frames.resolve(), "--home", args.home.resolve()]
+        run(command, cwd=output, output=output)
+    elif args.command == "hif-qualifier":
+        if args.scenario and not args.scenario.is_file():
+            parser.error("--scenario must name a JSON file")
+        if not 1 <= args.runs <= 10000:
+            parser.error("--runs must be between 1 and 10000")
+        output = args.output.resolve()
+        provenance(output, source)
+        command = [sys.executable, ROOT / "tools/hif_qualifier.py", "--source", source,
+                   "--runs", args.runs, "--seed", args.seed, "--career", args.career, "--route", args.route]
+        if args.scenario:
+            command += ["--scenario", args.scenario.resolve()]
+        run(command, cwd=output, output=output)
     elif args.command == "test":
         if args.require_vectors and not args.vectors:
             parser.error("--require-vectors requires --vectors from Lab CardRulesUi")

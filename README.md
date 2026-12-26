@@ -2,7 +2,11 @@
 
 Quiter53 的训练、回归测试与截图回放环境。仓库当前公开，本次游戏原图已由用户确认公开上传。主程序继续在 [MaaGakumasuEX](https://github.com/Quiter53/MaaGakumasuEX) 维护；这里通过 `source` 子模块固定对应源码，不另存一套程序逻辑。
 
-目前固定源码提交为 `e974586d1d26522952dcbbb0c117b64e7af42408`（v2.2.0 正式版，包含原生界面、配置保存、更新解压与发行包依赖修复；[下载正式版](https://github.com/Quiter53/MaaGakumasuEX/releases/tag/v2.2.0)）。版本号一致仍可能有不同的代码，以子模块提交为准。
+固定源码为 [v2.4.13 测试版](https://github.com/Quiter53/MaaGakumasuEX/releases/tag/v2.4.13) 的提交 [`a3b547f448f764b3cfeba8493361ccd9efa13cd6`](https://github.com/Quiter53/MaaGakumasuEX/commit/a3b547f448f764b3cfeba8493361ccd9efa13cd6)。HIF 选拔模拟、原图回放和原生规则向量使用同一份源码。
+
+## HIF 选拔
+
+用 [HIF 选拔牌组实验](docs/hif-qualifier.md) 比较六个职业的打分压缩和三种做卡路线。支持固定候选、查看每日换牌和最终牌组。可按三场审查对照「三色达线优先」与「SP 优先」，观察补星与删牌的取舍，用已有原图离线回放蓝 SP、道具与换牌确认。
 
 ## 界面原型
 
@@ -33,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 支援卡重复与日程体力的 8 张固定截图保存在 [`fixtures/support-hud`](fixtures/support-hud/README.md)，包含本次 4 张反馈图、重复弹窗和 3 张历史 HUD 图。租借者昵称、签名已遮盖。图片、相对路径清单及预期一起纳入 Git，换电脑 clone 后即可重跑，不依赖微信临时目录。源码包含 `run_support_hud_recognition.py` 时，`lab.py test` 自动验证重复卡排除、取消弹窗、体力/P 点数与特别指导调用链；有本机 `datasets/local/support-hud-日期/cases.json` 时还会额外回放未脱敏原图。滚动后的页面切换由离线控制器模拟，不能替代实机连续运行。
 
-HIF 新增 [偶像选择](fixtures/hif-idol-selection/README.md) 与 [三槽饮料满额](fixtures/hif-drink-capacity/README.md) 共 3 张纯游戏截图，保留原 PNG 和 720×1279 尺寸，附预期、来源与 SHA256。所选源码有对应回放入口时，`lab.py test` 先校验图片，再执行实际 MaaFramework 识别和调用链。图片直接从 Lab 读取，不复制进产品源码；固定 `source` 子模块不变。
+HIF 新增 [偶像选择](fixtures/hif-idol-selection/README.md) 与 [三槽饮料满额](fixtures/hif-drink-capacity/README.md) 共 3 张纯游戏截图，保留原 PNG 和 720×1279 尺寸，附预期、来源与 SHA256。所选源码有对应回放入口时，`lab.py test` 先校验图片，再执行实际 MaaFramework 识别和调用链。图片直接从 Lab 读取，不复制进产品源码。
 
 另保留一张[历史四槽饮料奖励页](fixtures/hif-drink-reward/README.md)检查兼容性。它是 2026-10-14 用户反馈的窗口裁切图，三槽奖励页真实正样本仍待补充。
 

@@ -1,5 +1,7 @@
 # YOLO 训练与验证
 
+如果只需比较三色审查与选拔后牌组、复现国民组合或回放蓝 SP 与换牌页面，参见 [HIF 选拔牌组实验](hif-qualifier.md)。这些离线测试使用现有规则和识别资源，无需重新训练。
+
 流程参考 [MaaXYZ 官方检测模型食谱](https://github.com/MaaXYZ/MaaNeuralNetworkCookbook/tree/main/NeuralNetworkDetect)。EX 当前运行环境固定 MaaFramework 5.13.0，重新导出的模型须在这一版本回放验证。
 
 ## 安装训练依赖
