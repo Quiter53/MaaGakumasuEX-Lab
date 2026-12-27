@@ -13,7 +13,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from hif_opening_evidence import check_sequences, normal_lesson, read_frames
+from hif_opening_evidence import (
+    check_sequences,
+    normal_lesson,
+    read_frames,
+    supply_evidence,
+)
 
 
 class OpeningEvidenceTests(unittest.TestCase):
@@ -99,3 +104,77 @@ class OpeningEvidenceTests(unittest.TestCase):
         images = normal_lesson(self.manifest, None, opening)
         self.assertEqual(list(images), ["test", "second"])
         self.assertEqual(images["second"].shape, (1280, 720, 3))
+
+    def supply_pair(self):
+        frames = []
+        for i in range(4):
+            file = self.folder / f"receipt-{i}.png"
+            Image.new("RGB", (180, 364), (25 + i, 10, 60)).save(file)
+            frames.append(
+                {
+                    "id": file.stem,
+                    "file": file.name,
+                    "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
+                    "crop": [0, 44, 180, 364],
+                    "header_crop": [0, 0, 180, 320],
+                }
+            )
+        keys = [row["id"] for row in frames]
+        return {"frames": frames, "supply_receipt": {"receipt": keys[:2], "lessons": keys[2:]}}
+
+    def test_supply_requires_independent_views_from_pinned_frames(self):
+        self.read([self.row])
+        self.assertIsNone(supply_evidence(self.manifest, None, None))
+        for problem in ("key", "pair", "unknown", "duplicate", "same_bytes", "header", "clipped", "moved"):
+            trace = self.supply_pair()
+            frames, keys = trace["frames"], trace["supply_receipt"]
+            if problem == "key":
+                del keys["lessons"]
+            elif problem == "pair":
+                keys["lessons"] = "ab"
+            elif problem == "unknown":
+                keys["receipt"][1] = "missing"
+            elif problem == "duplicate":
+                keys["lessons"][0] = keys["receipt"][0]
+            elif problem == "same_bytes":
+                frames[1] = dict(frames[0], id=frames[1]["id"])
+            elif problem == "header":
+                del frames[0]["header_crop"]
+            elif problem == "clipped":
+                frames[0].update(crop=[0, 44, 180, 360], bottom_clipped=True)
+            else:
+                frames[0]["header_crop"] = [3, 0, 180, 320]
+            self.manifest.write_text(json.dumps(trace), "utf-8")
+            with self.subTest(problem=problem), self.assertRaises(ValueError):
+                supply_evidence(self.manifest, None, None)
+
+    def test_supply_needs_two_first_day_receipts_and_two_blue_sp_screens(self):
+        self.read(self.supply_pair())
+        for issue in ("late", "missing", "points", "other_color", "ambiguous", "ordinary", None):
+            opening = Mock()
+            opening.items.TARGET = "target"
+            opening.items.acquired.side_effect = [True, issue != "missing"]
+            opening.read_progress.side_effect = [
+                SimpleNamespace(exam=1, day=d) for d in (1, 4 if issue == "late" else 1, 2, 2)
+            ]
+            opening.lesson_stamp.side_effect = [(35, 35, 230), (35, 35, 240 if issue == "points" else 230)] + [
+                (35, 35, 310)
+            ] * 2
+            opening.hif.read_hif_events.return_value = [("Vo", 1), ("Da", 2), ("Vi", 3)]
+            opening.lesson_sp.side_effect = [
+                True,
+                True,
+                False,
+                True,
+                issue != "ordinary",
+                None if issue == "ambiguous" else issue == "other_color",
+            ]
+            with self.subTest(issue=issue):
+                if issue:
+                    with self.assertRaises(AssertionError):
+                        supply_evidence(self.manifest, None, opening)
+                else:
+                    found, captures = supply_evidence(self.manifest, None, opening)
+                    self.assertEqual(found["receipt-0"]["receipt"], "target")
+                    self.assertEqual(found["receipt-3"]["courses"], {"Vo": True, "Da": True, "Vi": False})
+                    self.assertEqual([im[0, 0, 2] for im in captures], [25, 26])

@@ -339,7 +339,7 @@ def main():
             assert not hif_selection_route.ProduceHIFSelectionSchedule().analyze(ctx, SimpleNamespace(image=image))
         assert not ctrl.clicks
 
-    def opening(c, gift_row, gift_tap, goal):
+    def opening(c, gift_row, gift_tap, goal, receipts):
         rows = hif.read_hif_events(c, daily, "レッスン")
         sp = [d.lesson_sp(c, daily, rows, box) for _, box, *_ in rows]
         assert sp == [False, True, True]
@@ -548,10 +548,46 @@ def main():
         checks["retry_control"] = {
             "fresh_launch_substituted": True,
             "course_substitution": None if normal else "Vo -6 first attempt only",
-            "normal_reads": normal_reads,
+            "normal_reads": normal_reads.copy(),
             "item_substitution": "みちなるシグナル",
+            "starts": starts.copy(),
+            "offline_clicks": ctrl.clicks.copy(),
+        }
+
+        if receipts is None or not normal:
+            return
+        # Both attempts see the same two genuine receipt crops, before
+        # claiming the supply reward. Keep the PC schedules for all inputs.
+        # A receipt alone may neither finish the first attempt (ordinary Da)
+        # nor cause the second (Da SP) to enter the course or reopen the bag.
+        ctrl.frame = home
+        ctrl.clicks.clear()
+        starts.clear()
+        normal_reads.clear()
+        shown = []
+
+        def after_supply():
+            if ctrl.frame is gift_row and len(shown) < 2 * len(starts):
+                shown.append(len(starts))
+                return receipts[(len(shown) - 1) % 2]
+            return capture()
+
+        ctrl.capture = after_supply
+        with patch.object(d.Opening, "prepare", launch), patch.object(d, "current_plan", return_value=goal):
+            assert d.ProduceDrinkOpening().run(c, SimpleNamespace(custom_action_param={"attempts": 2}))
+        assert ctrl.frame is daily and len(starts) == 2 and shown == [1, 1, 2, 2]
+        assert normal_reads == checks["retry_control"]["normal_reads"]
+        assert ctrl.clicks[: starts[1]] == prefix + checks["menu_chain"]["offline_clicks"]
+        assert ctrl.clicks[starts[1] :] == prefix
+        checks["supply_retry"] = {
+            "fresh_launch_substituted": True,
+            "combined_sources": True,
+            "target": d.items.TARGET,
+            "receipt_attempts": shown,
+            "normal_reads": normal_reads,
             "starts": starts,
             "offline_clicks": ctrl.clicks.copy(),
+            "blue_sp_clicks_after_reward": 0,
         }
 
     class Probe(CustomAction):
@@ -578,14 +614,21 @@ def main():
                     gift_tap, goal = receive(context, *gift)
                     exchange_sources(context)
                     review_choice(context)
+                    receipts = None
                     if args.evidence:
-                        from hif_opening_evidence import check_frames, check_sequences
+                        from hif_opening_evidence import (
+                            check_frames,
+                            check_sequences,
+                            supply_evidence,
+                        )
 
                         clicks = ctrl.clicks.copy()
                         checks["extra_frames"] = check_frames(args.evidence, context, d)
                         checks["da_sequences"] = check_sequences(args.evidence, context, d, ctrl)
+                        if early := supply_evidence(args.evidence, context, d):
+                            checks["supply_evidence"], receipts = early
                         assert ctrl.clicks == clicks
-                    opening(context, gift[0], gift_tap, goal)
+                    opening(context, gift[0], gift_tap, goal, receipts)
                 return True
             except BaseException:
                 error.append(traceback.format_exc())

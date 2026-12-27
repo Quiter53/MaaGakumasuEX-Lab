@@ -112,7 +112,7 @@ MaaFramework 5.13.0 通过离线控制器读取已有原图，记录识别、模
 
 还可加 `--evidence datasets/local/opening-reference/frames.json`。清单和视频截帧放在本地忽略目录。使用有权使用的原图，记录出处、采集时刻和原文件 SHA-256。游戏目录中的 Da、SP 图标和 [Wiki 道具图](https://gamerch.com/gakumasu/850487)可辅助定位样本，图标相似度不能证明取得时间。带同名道具的支援详情、别的支援奖励和本战持有画面都应是阴性。
 
-- 清单为非空帧数组，或含 `frames` 和可选 `normal_da`、`da_sequences` 的对象。每帧需要唯一 `id`、相对清单的 `file`、原图 `sha256` 和 `expect`。可加 `source`、裁剪边界 `crop`（左、上、右、下，右下不含）、课前蓝属性 `dance_before` 和正在等的日程 `await_day`。
+- 清单为非空帧数组，或含 `frames` 和可选 `normal_da`、`da_sequences`、`supply_receipt` 的对象。每帧需要唯一 `id`、相对清单的 `file`、原图 `sha256` 和 `expect`。可加 `source`、裁剪边界 `crop`（左、上、右、下，右下不含）、课前蓝属性 `dance_before` 和正在等的日程 `await_day`。
 - `expect` 逐项核对 `supply`、`lessons`（依 Vo、Da、Vi 排列的已选属性数组）、`result`、`advance_result`、`receipt`、`retire_menu`、`retire_confirm` 和 `schedule`（空值或日期、蓝 SP、蓝属性三项）。指定 `await_day` 时另核对 `dialogue`。未读出的数值写 `null`，不能用 0 补齐。
 - `actions.json` 分开记录原图尺寸、裁剪范围和是否缩放。仅对底部少量被裁掉的录像可设置 `bottom_clipped: true`，按宽度等比缩放并标记缺失行数。缺口留黑，不能当原生设备画面。
 - `normal_da` 是同一天同一普通蓝课的帧标识数组，按拍摄顺序排列。每一帧都要独立读出第 2 日、非 SP 以及一致的日程。提供四张以上时，重试回放取不同画面做初读、复核及退局前检查，具体用图见 `retry_control.normal_reads`。
@@ -121,3 +121,20 @@ MaaFramework 5.13.0 通过离线控制器读取已有原图，记录识别、模
 [副卡精刷 00:53](https://www.bilibili.com/video/BV1fZJG6SE53/?t=53) 的 +30、+60、+20 是预览，约 01:00 才出现属性结果。[日服进课事件 07:26](https://www.youtube.com/watch?v=9s4tn8hqnjI&t=446s) 的一段回放中，蓝属性从 292 经支援加到 304，课程再加 101，第三日日程读到 456。中途技能卡和支援对白都不能触发命中。连续 19 帧只模拟了预览确认、对白和完整结算三次点击。这里没有目标道具入手，不能用来证明目标命中率或实机退局成功率。
 
 [普通蓝课和黄色 SP 同屏](https://www.youtube.com/watch?v=mVrVBwydlqQ&t=88s)时，取第 88.41、88.72、88.92、89.24 秒的画面，四次都确认蓝课为普通课，随后离线验证退局与重开。另取[目标道具入手](https://www.youtube.com/watch?v=BrgRjGLuvFk&t=116s)的三帧识别标题及效果。这是第 4 日，连续两帧确认为目标也应停在 `unconfirmed_date`，不计命中、不模拟点击。[课后事件](https://www.youtube.com/watch?v=z6WxOrrFIGM&t=98s)仍可能显示距考试 5 日，日期本身不足以证明课前取得。
+
+### 首日拿到小饮料
+
+[这局日服录像](https://www.youtube.com/watch?v=menYKwSUp3s&t=673s)先选支给。[11:16](https://www.youtube.com/watch?v=menYKwSUp3s&t=676s) 的支援事件弹出「ふわふわでもこもこ」，距考试 6 日，体力 35/35、230 P。[11:45](https://www.youtube.com/watch?v=menYKwSUp3s&t=705s) 距考试 5 日，35/35、310 P，Vo、Da 为 SP，Vi 为普通课。[12:40](https://www.youtube.com/watch?v=menYKwSUp3s&t=760s) 出现同一道具的效果和两瓶饮料，已是课程结束，不能算新入手。
+
+要复查这样的样本，在同一清单中填写两对不同原图的标识。四张图都需要 `crop` 和 `header_crop`。对长屏录像，前者框住提示或课表，后者框住考试日期、体力和 P 点。都按原图标注，各自保持 9∶16，横向边界一致。程序核对同一原图的 SHA-256，分别识别日期和内容，保留两个裁剪框，不拼接界面。
+
+```json
+{
+  "supply_receipt": {
+    "receipt": ["psreceipt-676.50", "psreceipt-676.58"],
+    "lessons": ["pslead-705.49", "pslead-706.37"]
+  }
+}
+```
+
+`supply_evidence` 要求首日两张图读到目标，第二日两张图各自认齐三门课、确认蓝 SP，同日状态相同。提供 `normal_da`、`--opening-frames` 和 `--home` 后还会执行 `supply_retry`。离线控制器将同一对真实提示分别放在两次选择支给后、领牌前。第一局接普通蓝课，应退局。第二局接蓝 SP，应在领完奖励后停止，不打开背包、不进入课程。这里仍替代了新开步骤，并组合了不同场次的奖励和日程，不能代表实机成功率。
