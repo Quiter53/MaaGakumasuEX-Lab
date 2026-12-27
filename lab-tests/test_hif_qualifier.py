@@ -1,5 +1,6 @@
 """Offline qualifier simulator invariants. Uses the selected product policy."""
 
+import hashlib
 import json
 import os
 import sys
@@ -158,6 +159,28 @@ class QualifierTests(unittest.TestCase):
             self.assertNotIn("/*DATA*/null", page)
             self.assertIn(result["catalogSHA256"], page)
             self.assertIn("没有符合目标强化版本", page)
+
+    def test_report_lookup_indexes_real_utf8_bytes_for_every_seed_and_role(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "outputs/test-tmp") as temp:
+            output = Path(temp)
+            result = sim.simulate(SOURCE, "all", "all", 14, -3, {}, output)
+            page = (output / "index.html").read_text(encoding="utf-8")
+            data = json.loads(page.split("const data=", 1)[1].split(";\nconst byId=", 1)[0])
+            self.assertEqual(len(data["examples"]), 12 * 6 * 4)
+            self.assertNotIn(10, data["sample_seeds"])
+            payload = (output / "decks.jsonl").read_bytes()
+            offset = 0
+            for role, blocks in data["blocks"].items():
+                self.assertEqual(len(blocks), result["runs"])
+                for seed, (start, end, digest) in enumerate(blocks, result["seed"]):
+                    self.assertEqual(start, offset)
+                    block = payload[start:end]
+                    self.assertEqual(hashlib.sha256(block).hexdigest(), digest)
+                    samples = [json.loads(line) for line in block.splitlines()]
+                    self.assertEqual([s["route"] for s in samples], list(result["routes"]))
+                    self.assertTrue(all(s["seed"] == seed and s["career"] == role for s in samples))
+                    offset = end
+            self.assertEqual(offset, len(payload))
 
     def test_determinism_and_stars(self):
         a = self.trial("side", 32).run()

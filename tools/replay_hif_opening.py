@@ -5,6 +5,7 @@ import hashlib
 import json
 import sys
 import traceback
+from contextlib import nullcontext
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -25,6 +26,7 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--opening-frames", type=Path)
     parser.add_argument("--home", type=Path)
+    parser.add_argument("--evidence", type=Path, help="Local SHA-256-pinned opening frame manifest")
     args = parser.parse_args()
     if bool(args.opening_frames) != bool(args.home):
         parser.error("--opening-frames and --home must be provided together")
@@ -32,7 +34,12 @@ def main():
         parser.error("This replay requires Python assertions")
     root = args.source.resolve()
     out = Path.cwd()
-    fixtures = Path(__file__).resolve().parents[1] / "fixtures/hif-selection-route"
+    tools = Path(__file__).resolve().parent
+    if args.evidence:
+        # The portable Windows interpreter uses an isolated ._pth file.
+        # It does not add this script's directory to the module search path.
+        sys.path.insert(0, str(tools))
+    fixtures = tools.parent / "fixtures/hif-selection-route"
     manifest = json.loads((fixtures / "SHA256.json").read_text("utf-8"))
     Toolkit.init_option(str(out))
     evidence = {"framework": Library.version(), "inputs_sent": 0, "frames": {}, "checks": {}}
@@ -69,7 +76,9 @@ def main():
         )
         from custom.removal import read_selected_card, selected_card_box_matches
 
-    assert resource.post_bundle(str(root / "assets/resource/base")).wait().succeeded
+    # A portable package ships the contents of assets/ at its root.
+    assets = root if (root / "PORTABLE_BUILD.json").is_file() else root / "assets"
+    assert resource.post_bundle(str(assets / "resource/base")).wait().succeeded
 
     def load(name, local=None):
         path = local or (fixtures / name)
@@ -93,6 +102,7 @@ def main():
             self.frame = daily
             self.hook = None
             self.scroll = None
+            self.capture = None
 
         def connect(self):
             return True
@@ -101,7 +111,7 @@ def main():
             return "hif-lab-offline"
 
         def screencap(self):
-            return self.frame.copy()
+            return (self.capture() if self.capture else self.frame).copy()
 
         def get_features(self):
             return 0
@@ -445,8 +455,16 @@ def main():
             assert not d.retire_menu(c, image) and not d.retire_confirm(c, image)
             assert not d.items.acquired(c, image)
 
+        normal = None
+        if args.evidence:
+            from hif_opening_evidence import normal_lesson
+
+            normal = normal_lesson(args.evidence, c, d)
+        normal_frame = next(iter(normal.values())) if normal else daily
+        ctrl.frame = normal_frame
+
         def tap(x, y):
-            if ctrl.frame is daily and x > 610 and y > 1150:
+            if ctrl.frame is normal_frame and x > 610 and y > 1150:
                 ctrl.frame = menu
             elif ctrl.frame is menu and 396 <= x <= 530 and 1080 <= y <= 1135:
                 ctrl.frame = confirm
@@ -456,25 +474,40 @@ def main():
                 error.append(f"unexpected menu action {x}, {y}")
 
         ctrl.hook = tap
-        # A real Vo -6 from the same screenshot supplies the missing Da -6
-        # classification. This only verifies the UI chain, never a Da negative.
-        with patch.object(d, "lesson_sp", return_value=sp[0]):
-            ordinary = d.schedule_screen(c, daily)
-            assert ordinary == replace(lesson, sp=False)
+        # Without local normal-Da evidence only verify the menu chain,
+        # explicitly marking the use of the ordinary Vo tile as a control.
+        with nullcontext() if normal else patch.object(d, "lesson_sp", return_value=sp[0]):
+            ordinary = d.schedule_screen(c, normal_frame)
+            assert ordinary and ordinary.day == 2 and ordinary.sp is False
+            if not normal:
+                assert ordinary == replace(lesson, sp=False)
             o.retire(ordinary, "normal")
             assert ctrl.frame is home and len(ctrl.clicks) == 3 and not o.launched
         checks["menu_chain"] = {
-            "course_substitution": "Vo -6",
+            "course_substitution": None if normal else "Vo -6",
+            "normal_da": list(normal or {}),
             "supply": screen.box,
             "offline_clicks": ctrl.clicks.copy(),
         }
 
         # Exercise the product's entire retry boundary on original screens.
-        # Only the saved-team launch, absent normal-Da frame and item name
-        # are substituted. Both attempts must start at the verified home.
+        # Both attempts must start at the verified home. Retain the named
+        # item control for the second attempt, independently of Da evidence.
         starts = []
+        normal_reads = []
         real_sp = d.lesson_sp
         ctrl.clicks.clear()
+
+        def capture():
+            if normal and ctrl.frame is normal_frame and len(starts) == 1:
+                # Use separate captures for the first read, confirmation
+                # and two fresh checks before the destructive menu action.
+                keys = list(normal)
+                index = round((len(keys) - 1) * min(len(normal_reads), 3) / 3)
+                key = keys[index]
+                normal_reads.append(key)
+                return normal[key]
+            return ctrl.frame
 
         def launch(run):
             assert ctrl.frame is home
@@ -489,28 +522,33 @@ def main():
         def retry_tap(x, y):
             if ctrl.frame is first and inside(x, y, screen.box):
                 ctrl.frame = gift_row
-            elif ctrl.frame is menu or ctrl.frame is confirm or (ctrl.frame is daily and len(starts) == 1):
+            elif ctrl.frame is menu or ctrl.frame is confirm or (ctrl.frame is normal_frame and len(starts) == 1):
                 tap(x, y)
             elif ctrl.frame is daily or ctrl.frame is top or ctrl.frame is bottom or ctrl.frame is deck:
                 bag_tap(x, y)
             else:
                 gift_tap(x, y)
+                if ctrl.frame is daily and len(starts) == 1:
+                    ctrl.frame = normal_frame
 
-        ctrl.hook, ctrl.scroll = retry_tap, swipe
+        ctrl.hook, ctrl.scroll, ctrl.capture = retry_tap, swipe, capture
         with (
             patch.object(d.Opening, "prepare", launch),
-            patch.object(d, "lesson_sp", course),
+            nullcontext() if normal else patch.object(d, "lesson_sp", course),
             patch.object(d.items, "TARGET", "みちなるシグナル"),
             patch.object(d, "current_plan", return_value=goal),
         ):
             assert d.ProduceDrinkOpening().run(c, SimpleNamespace(custom_action_param={"attempts": 3}))
         assert ctrl.frame is daily and len(starts) == 2
+        if normal:
+            assert len(normal_reads) >= 4 and len(set(normal_reads)) == min(4, len(normal))
         prefix = checks["day1_supply"] + checks["goal_receipt"]["offline_clicks"]
         assert ctrl.clicks[: starts[1]] == prefix + checks["menu_chain"]["offline_clicks"]
         assert ctrl.clicks[starts[1] :] == prefix + checks["unrelated_inventory"]["offline_clicks"]
         checks["retry_control"] = {
             "fresh_launch_substituted": True,
-            "course_substitution": "Vo -6 first attempt only",
+            "course_substitution": None if normal else "Vo -6 first attempt only",
+            "normal_reads": normal_reads,
             "item_substitution": "みちなるシグナル",
             "starts": starts,
             "offline_clicks": ctrl.clicks.copy(),
@@ -540,6 +578,13 @@ def main():
                     gift_tap, goal = receive(context, *gift)
                     exchange_sources(context)
                     review_choice(context)
+                    if args.evidence:
+                        from hif_opening_evidence import check_frames, check_sequences
+
+                        clicks = ctrl.clicks.copy()
+                        checks["extra_frames"] = check_frames(args.evidence, context, d)
+                        checks["da_sequences"] = check_sequences(args.evidence, context, d, ctrl)
+                        assert ctrl.clicks == clicks
                     opening(context, gift[0], gift_tap, goal)
                 return True
             except BaseException:

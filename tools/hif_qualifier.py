@@ -686,6 +686,13 @@ def summarize(records):
     }
 
 
+def write_report(output, meta, examples, index):
+    """Keep large logs on disk. Each index entry covers one career/seed and all its routes."""
+    template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
+    payload = dumps({**meta, "examples": examples, "blocks": index}).replace("<", r"\u003c")
+    (output / "index.html").write_text(template.replace("/*DATA*/null", payload), encoding="utf-8")
+
+
 def simulate(source, career, route, runs, seed, inputs, output):
     policy = load_policy(source)
     if not isinstance(inputs, dict) or inputs.keys() - {"career", "setup"}:
@@ -713,7 +720,7 @@ def simulate(source, career, route, runs, seed, inputs, output):
     if sweep and runs >= 36:
         sample_seeds = sorted(seed + i + 12 * (i % 3) for i in range(12))
     meta = {
-        "format": 3,
+        "format": 4,
         "seed": seed,
         "runs": runs,
         "sample_seeds": sample_seeds,
@@ -733,7 +740,8 @@ def simulate(source, career, route, runs, seed, inputs, output):
         "summary": {},
     }
     examples = []
-    with (output / "decks.jsonl").open("w", encoding="utf-8", newline="\n") as stream:
+    index = {role: [] for role in careers}
+    with (output / "decks.jsonl").open("wb") as stream:
         for role in careers:
             results = defaultdict(list)
             paired = defaultdict(list)
@@ -742,8 +750,11 @@ def simulate(source, career, route, runs, seed, inputs, output):
                 if n in sample_seeds:
                     examples.extend(samples)
                 ok = all(not sample["stopped"] for sample in samples)
+                block = b"".join((dumps(sample) + "\n").encode("utf-8") for sample in samples)
+                start = stream.tell()
+                stream.write(block)
+                index[role].append([start, stream.tell(), hashlib.sha256(block).hexdigest()])
                 for sample in samples:
-                    stream.write(dumps(sample) + "\n")
                     alt = sample["alternative"]
                     record = {
                         "measures": sample["measures"],
@@ -758,9 +769,7 @@ def simulate(source, career, route, runs, seed, inputs, output):
             meta["summary"][role] = {r: {**summarize(results[r]), "paired": summarize(paired[r])} for r in routes}
             print(role, " | ".join(f"{r} {s['completed']}/{runs}" for r, s in meta["summary"][role].items()))
     (output / "summary.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
-    payload = dumps({**meta, "examples": examples}).replace("<", r"\u003c")
-    (output / "index.html").write_text(template.replace("/*DATA*/null", payload), encoding="utf-8")
+    write_report(output, meta, examples, index)
     return meta
 
 

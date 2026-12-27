@@ -37,6 +37,14 @@ th:first-child,td:first-child{position:sticky;left:0;background:white;z-index:1}
 .examlines{margin-top:20px}.examlines .keyline{margin:0}.examlines td{font-size:14px}
 #policy{overflow-wrap:anywhere}.metric-note{font-size:13px;line-height:1.6;color:var(--dim);margin-top:11px}
 .scroll-note{display:none}
+#lookup{margin:14px 0;padding:10px 14px;border-radius:10px;background:#f8fbfb}
+#lookup .controls{margin-top:12px;gap:10px}
+#sourceFile,#inputSeed{font:inherit;max-width:100%;min-width:0}
+#inputSeed{border:1px solid var(--border);background:white;color:inherit;border-radius:8px;padding:7px 10px;width:13em}
+#sampleLink{color:var(--teal);font-size:14px;margin-left:6px}
+#lookup button{background:var(--teal);color:white;padding:7px 16px}
+#lookup button:disabled{opacity:.6;cursor:wait}
+#lookup p{margin-top:7px}
 @media(max-width:1140px){.scroll-note{display:block;color:var(--dim);font-size:12px;margin-top:9px}
 th,td,.examlines td{padding:10px 8px;font-size:13px}th:first-child,td:first-child{box-shadow:1px 0 var(--border)}
 .scroll{scrollbar-width:thin;scrollbar-color:#9ebcb9 #eef5f5}}
@@ -72,7 +80,17 @@ th,td,.examlines td{padding:10px 8px;font-size:13px}th:first-child,td:first-chil
 </section>
 <section>
 <div class="row"><div><span class="cap" id="context"></span><h2 id="selected"></h2></div>
-<div class="controls"><label for="seed">样本种子</label><select id="seed"></select></div></div>
+<div class="controls"><label for="seed">样本种子</label><select id="seed"></select><a id="sampleLink" title="复制链接可在同一份报告内恢复职业、路线和种子">本局链接</a></div></div>
+<details id="lookup">
+<summary>按种子读取其他局</summary>
+<p class="sub" id="range"></p>
+<form id="loadForm" class="controls">
+<input type="file" id="sourceFile" accept=".jsonl" aria-label="选择同一目录的 decks.jsonl">
+<input type="number" step="1" id="inputSeed" aria-label="要读取的种子" required>
+<button id="go" type="submit">查看这局</button>
+</form>
+<p id="loadStatus" class="sub" role="status"></p>
+</details>
 <div id="message" role="status"></div>
 <div class="summary">
 <div><strong id="size"></strong><div class="tags" id="deck"></div><span class="sub">绿色为核心循环牌，橙色为非核心循环牌。灰色为一次性牌，含眠気。</span></div>
@@ -116,6 +134,63 @@ byId("intro").textContent="每路线 "+data.runs+" 个种子　·　离线推演
 byId("policy").textContent="牌组策略 SHA-256　"+data.policySHA256+"　选课策略 SHA-256　"+data.examSHA256;
 let route=Object.keys(data.routes)[0];
 const modes={review:"三色达线优先",sp:"SP 优先"};
+const input=byId("inputSeed"), lookup=byId("lookup"), statusLine=byId("loadStatus");
+let external=[], extraOption=null;
+input.min=data.seed;input.max=data.seed+data.runs-1;input.value=data.seed;
+lookup.hidden=data.sample_seeds.length===data.runs;
+byId("range").textContent="可读种子 "+input.min+" 至 "+input.max+"。选择本报告同一目录的 decks.jsonl，仅读取该种子对应的记录，文件留在本机。";
+function restoreSelection(){
+  const args=new URLSearchParams(location.hash.slice(1));
+  if(Object.keys(data.setups).includes(args.get("career")))career.value=args.get("career");
+  if(Object.keys(data.routes).includes(args.get("route")))route=args.get("route");
+  if(!args.has("seed"))return;
+  const n=Number(args.get("seed"));
+  if(!Number.isSafeInteger(n)||n<data.seed||n>=data.seed+data.runs)return;
+  input.value=n;
+  if(data.sample_seeds.includes(n)||external.some(t=>t.seed===n))seed.value=String(n);
+  else{
+    lookup.open=true;
+    statusLine.textContent="种子 "+n+" 不在内嵌样本中。请选文件后点击「查看这局」。当前仍显示种子 "+seed.value+"。";
+  }
+}
+async function loadSeed(file,n){
+  const roles=Object.keys(data.setups),routes=Object.keys(data.routes);
+  if(!file)throw new Error("请选择本次输出目录的 decks.jsonl。");
+  if(file.size!==data.blocks[roles.at(-1)].at(-1)[1])throw new Error("文件大小与本报告不一致。请核对输出目录。");
+  if(!globalThis.crypto?.subtle)throw new Error("浏览器无法在本地核对文件，请用新版 Chrome 或 Edge 打开报告。");
+  const samples=[];
+  for(const role of roles){
+    const [from,to,expected]=data.blocks[role][n-data.seed];
+    const chunk=await file.slice(from,to).arrayBuffer();
+    const digest=await crypto.subtle.digest("SHA-256",chunk);
+    const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+    if(hash!==expected)throw new Error("本局记录与报告不匹配，未切换样本。");
+    const part=new TextDecoder("utf-8",{fatal:true}).decode(chunk).trimEnd().split("\n").map(line=>JSON.parse(line));
+    if(part.length!==routes.length||part.some((t,i)=>t.career!==role||t.route!==routes[i]||t.seed!==n)){
+      throw new Error("本局职业、路线或种子不匹配。");
+    }
+    samples.push(...part);
+  }
+  return samples;
+}
+byId("loadForm").onsubmit=async event=>{
+  event.preventDefault();
+  const n=Number(input.value), button=byId("go");
+  if(!Number.isSafeInteger(n)||n<data.seed||n>=data.seed+data.runs)return;
+  button.disabled=input.disabled=true;
+  try{
+    if(!data.sample_seeds.includes(n)&&!external.some(t=>t.seed===n)){
+      const samples=await loadSeed(byId("sourceFile").files[0],n);
+      if(extraOption)extraOption.remove();
+      external=samples;
+      extraOption=add(seed,"option",String(n));
+    }
+    seed.value=String(n);
+    statusLine.textContent="已读取种子 "+n+"，可以切换职业和路线。";
+    details();
+  }catch(error){statusLine.textContent=error.message}
+  finally{button.disabled=input.disabled=false}
+};
 function compareCourses(stats){
   const n=stats.completed, rows=byId("coursePairs"), current=data.setups[career.value].course_priority;
   rows.replaceChildren();
@@ -195,8 +270,9 @@ function tags(id,items,css=()=>""){
   if(!items.length)add(node,"span","无","sub");
 }
 function details(){
-  const trial=data.examples.find(r=>r.career===career.value&&r.route===route&&r.seed===Number(seed.value));
+  const trial=[...data.examples,...external].find(r=>r.career===career.value&&r.route===route&&r.seed===Number(seed.value));
   const m=trial.measures;
+  byId("sampleLink").href="#"+new URLSearchParams({career:career.value,route,seed:seed.value});
   byId("selected").textContent=data.routes[route]+" · "+career.value;
   byId("context").textContent=trial.stopped?"第 "+trial.days.at(-1).day+" 日停留":"第 20 日 · 选拔结束";
   const message=byId("message");message.replaceChildren();
@@ -245,6 +321,8 @@ function details(){
   if(!days.children.length)add(days,"p","该样本没有符合筛选条件的决策。","sub");
 }
 function draw(){overview();details()}
-career.onchange=draw; seed.onchange=details; byId("only").onchange=details; byId("matched").onchange=overview; draw();
+window.addEventListener("hashchange",()=>{restoreSelection();draw()});
+career.onchange=draw; seed.onchange=details; byId("only").onchange=details; byId("matched").onchange=overview;
+restoreSelection();draw();
 </script>
 </html>

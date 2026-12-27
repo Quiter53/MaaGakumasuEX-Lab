@@ -283,6 +283,7 @@ def main():
     opening.add_argument("--output", type=Path, required=True)
     opening.add_argument("--opening-frames", type=Path, help="Optional private directory with first.png, menu.png and retire.png")
     opening.add_argument("--home", type=Path, help="Idle home screenshot, required with --opening-frames")
+    opening.add_argument("--evidence", type=Path, help="Additional private opening frame manifest")
     test = sub.add_parser("test", help="Run all existing Python regressions")
     test.add_argument("--output", type=Path, default=ROOT / "outputs/test")
     test.add_argument("--vectors", type=Path, help="native-policy-vectors.json from CardRulesUi")
@@ -330,6 +331,8 @@ def main():
         command = [sys.executable, ROOT / "tools/replay_hif_opening.py", "--source", source]
         if args.home:
             command += ["--opening-frames", args.opening_frames.resolve(), "--home", args.home.resolve()]
+        if args.evidence:
+            command += ["--evidence", args.evidence.resolve()]
         run(command, cwd=output, output=output)
     elif args.command == "hif-qualifier":
         if args.scenario and not args.scenario.is_file():
