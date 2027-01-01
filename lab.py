@@ -411,11 +411,20 @@ def main():
             verify_fixture_set(fixtures)
             run([sys.executable, selection_route, "--fixtures", fixtures,
                  "--output", output / "hif-selection-route"], cwd=source, output=output)
+        if (source / "agent/custom/outing.py").is_file():
+            fixtures = ROOT / "fixtures/hif-selection-route"
+            verify_fixture_set(fixtures)
+            command = [sys.executable, ROOT / "tools/replay_outing.py", "--source", source,
+                       "--fixtures", fixtures, "--output", output / "outing.json"]
+            for cases in sorted((ROOT / "datasets/local").glob("outing-*/cases.json")):
+                command.extend(["--feedback", cases])
+            run(command, cwd=source, output=output)
         followup = source / "tests/run_battle_followup_replay.py"
         if followup.is_file():
             fixtures = ROOT / "fixtures/hif-selection-route"
             verify_fixture_set(fixtures)
             run([sys.executable, followup, "--fixtures", fixtures,
+                 "--selected", ROOT / "fixtures/card_rules/stuck-game.png",
                  "--output", output / "battle-followup.json"], cwd=source, output=output)
         qualifier_end = source / "tests/run_hif_qualifier_end_replay.py"
         if qualifier_end.is_file():

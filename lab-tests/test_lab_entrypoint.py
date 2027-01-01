@@ -66,6 +66,9 @@ class LabEntrypointChecks(unittest.TestCase):
     def test_hif_replays_use_selected_source_and_verified_lab_frames_before_pytest(self):
         (self.source / "tests").mkdir()
         (self.source / "tools").mkdir()
+        (self.source / "agent/custom").mkdir()
+        (self.source / "agent/custom/outing.py").write_text("", "utf-8")
+        (self.source / "tests/run_battle_followup_replay.py").write_text("", "utf-8")
         (self.source / "tests/run_hif_idol_selection_replay.py").write_text("", "utf-8")
         (self.source / "tools/replay_drink_overflow.py").write_text("", "utf-8")
         (self.source / "tools/replay_drink_reward.py").write_text("", "utf-8")
@@ -82,14 +85,19 @@ class LabEntrypointChecks(unittest.TestCase):
                 patch.object(lab, "verify_fixture_set") as verify, patch.object(lab, "run", side_effect=invoke), \
                 contextlib.redirect_stdout(io.StringIO()):
             lab.main()
-        self.assertEqual(3, verify.call_count)
+        self.assertEqual(5, verify.call_count)
         self.assertEqual(self.source / "tests/run_hif_idol_selection_replay.py", commands[0][0][1])
         self.assertIn(lab.ROOT / "fixtures/hif-idol-selection/hiro-michinaru.png", commands[0][0])
         self.assertEqual(self.source / "tools/replay_drink_overflow.py", commands[1][0][1])
         self.assertIn(lab.ROOT / "fixtures/hif-drink-capacity/overflow-bottom.png", commands[1][0])
         self.assertEqual(self.source / "tools/replay_drink_reward.py", commands[2][0][1])
         self.assertIn(lab.ROOT / "fixtures/hif-drink-reward/reward-four-slots-20261014.png", commands[2][0])
-        self.assertEqual(["-m", "pytest"], commands[3][0][1:3])
+        self.assertEqual(lab.ROOT / "tools/replay_outing.py", commands[3][0][1])
+        self.assertIn(self.source, commands[3][0])
+        self.assertIn(lab.ROOT / "fixtures/hif-selection-route", commands[3][0])
+        self.assertEqual(self.source / "tests/run_battle_followup_replay.py", commands[4][0][1])
+        self.assertIn(lab.ROOT / "fixtures/card_rules/stuck-game.png", commands[4][0])
+        self.assertEqual(["-m", "pytest"], commands[5][0][1:3])
         self.assertTrue(all(options["cwd"] == self.source for _, options in commands))
         self.assertEqual("passed", self.result()["status"])
 
