@@ -72,6 +72,7 @@ def main():
     with patch("maa.agent.agent_server.AgentServer.custom_action", register("action")), \
             patch("maa.agent.agent_server.AgentServer.custom_recognition", register("recognition")):
         from custom import outing
+        from custom.reco.options_fallback import STRICT_MEMO
 
     plain = args.fixtures / "day5-outing.png"
     preview = args.fixtures / "day5-outing-selected.png"
@@ -119,17 +120,32 @@ def main():
                 assert (None if selected is None else selected + 1) == expected["selected"]
                 assert context.run_task("ProduceRecognitionWorkOptions")
                 assert len(clicks) == 1 and abs(clicks[0][0] - 360) <= 3 and abs(clicks[0][1] - expected["next_y"]) <= 6
-                records.append({"image": path.name, "window_crop": expected.get("crop"), "rows": len(boxes),
-                                "selected": expected["selected"], "offline_click": clicks[0]})
+                record = {"image": path.name, "window_crop": expected.get("crop"), "rows": len(boxes),
+                          "selected": expected["selected"], "offline_click": clicks[0]}
+                if hasattr(outing, "recovered_page"):
+                    # Exercise the real fallback node in isolation. A strict hit would mask it.
+                    controller.frame = image
+                    clicks.clear()
+                    with patch.object(STRICT_MEMO, "recognize", return_value=None), \
+                            patch.object(outing, "read_panel", side_effect=AssertionError("main reader used by recovery")):
+                        fresh, _, active = outing.recovered_page(context, image)
+                        assert len(fresh) == expected["rows"] and active == selected
+                        assert context.run_task("ProduceWorkOptionsFallback")
+                        assert len(clicks) == 1 and abs(clicks[0][0] - 360) <= 3 and abs(clicks[0][1] - expected["next_y"]) <= 6
+                        record["recovery_click"] = clicks[0]
+                records.append(record)
             for name in ("day5-drink-unselected.png", "day2-lessons.png", "exam1-turn1.png", "change-unselected.png"):
                 image = load_image(args.fixtures / name)
                 assert outing._read_page(context, image) is None and outing.selected_outing_box(context, image) is None
+                if hasattr(outing, "recovered_page"):
+                    assert outing.recovered_page(context, image) is None
                 negatives.append(name)
             return True
 
     assert resource.register_custom_action("CheckOutingResume", Check())
     assert resource.override_pipeline({"ProduceEntryFlag": {"next": ["ProduceEntryNIA"]},
                                        "ProduceRecognitionWorkOptions": {"timeout": 4000, "next": [], "on_error": []}})
+    assert resource.override_pipeline({"ProduceWorkOptionsFallback": {"timeout": 4000, "next": [], "on_error": []}})
     tasker = Tasker()
     assert tasker.bind(resource, controller)
     result = tasker.post_task("CheckOutingResume", {"CheckOutingResume": {
